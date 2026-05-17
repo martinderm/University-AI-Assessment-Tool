@@ -6,7 +6,7 @@
 
 ## 📌 Über das Projekt / About
 
-**DE:** Dieses Tool unterstützt Hochschulen und Lehrende dabei, den Einsatz von KI in akademischen Arbeiten transparent zu bewerten. Es hilft bei der Erstellung von Richtlinien, der Analyse von Einreichungen und einer fairen, nachvollziehbaren Beurteilung.
+**DE:** Dieses Tool unterstützt Universitäten, Datenschutzbeauftragte, Compliance Officer und Lehrende dabei, den Einsatz von KI in akademischen Arbeiten transparent zu bewerten. Es hilft bei der Erstellung von Richtlinien, der Analyse von Einreichungen und einer fairen, nachvollziehbaren Beurteilung.
 
 **EN:** This tool helps universities and educators transparently assess the use of AI in academic submissions. It supports the creation of guidelines, the analysis of student work, and fair, traceable evaluation in the era of generative AI.
 
