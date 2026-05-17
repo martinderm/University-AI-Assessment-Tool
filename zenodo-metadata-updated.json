@@ -1,0 +1,40 @@
+{
+  "title": "KI-Assessment Framework für Universitäten — Custom GPT Systemprompt und Best-Practice-Modell",
+  "description": "Ein offenes, modulares KI-Assessment-Werkzeug für österreichische Universitäten. Entwickelt als Custom GPT im Academic AI (ChatGPT auf Azure Secure Landing Zone). Unterstützt Datenschutzbeauftragte, KI-Verantwortliche und Universitätsleitungen bei der strukturierten Dokumentation und Bewertung von KI-Systemen. Basiert auf EU AI Act, DSGVO, österreichischem Datenschutzrecht und internationalen Best-Practice-Frameworks (NIST, UNESCO, ENISA, TÜV AUSTRIA/RTR).",
+  "creators": [
+    {
+      "name": "Holubar, Peter",
+      "affiliation": "BOKU University Vienna",
+      "orcid": "0000-0003-1613-6466"
+    }
+  ],
+  "keywords": [
+    "KI-Governance", "Hochschule", "Universität", "Datenschutz",
+    "DSGVO", "EU AI Act", "KI-Steckbrief", "DSFA", "Custom GPT",
+    "Academic AI", "Österreich", "Best Practice", "Higher Education"
+  ],
+  "license": { "id": "cc-by-4.0" },
+  "upload_type": "software",
+  "access_right": "open",
+  "language": "deu",
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://github.com/pholubar/University-AI-Assessment_Tool",
+      "scheme": "url"
+    },
+    {
+      "relation": "references",
+      "identifier": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=OJ:L_202401689",
+      "scheme": "url"
+    },
+    {
+      "relation": "references",
+      "identifier": "https://www.rtr.at/rtr/service/ki-servicestelle/Technical-Documentation_GER_v1.3.pdf",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Version 0.1 — Diskussionsentwurf. DOI: https://doi.org/10.5281/zenodo.20258614",
+  "version": "0.1",
+  "publication_date": "2025-05-17"
+}
