@@ -3,44 +3,24 @@
   "description": "Ein offenes, modulares KI-Assessment-Werkzeug für österreichische Universitäten. Entwickelt als Custom GPT im Academic AI (ChatGPT auf Azure Secure Landing Zone). Unterstützt Datenschutzbeauftragte, KI-Verantwortliche und Universitätsleitungen bei der strukturierten Dokumentation und Bewertung von KI-Systemen. Basiert auf EU AI Act, DSGVO, österreichischem Datenschutzrecht und internationalen Best-Practice-Frameworks (NIST, UNESCO, ENISA, TÜV AUSTRIA/RTR).",
   "creators": [
     {
-      "name": "[HAUPTAUTOR/IN]",
-      "affiliation": "[UNIVERSITÄT]",
-      "orcid": "[ORCID falls vorhanden]"
-    }
-  ],
-  "contributors": [
-    {
-      "name": "[WEITERE BEITRAGENDE]",
-      "type": "ProjectMember"
+      "name": "Holubar, Peter",
+      "affiliation": "BOKU University Vienna",
+      "orcid": "0000-0003-1613-6466"
     }
   ],
   "keywords": [
-    "KI-Governance",
-    "Hochschule",
-    "Universität",
-    "Datenschutz",
-    "DSGVO",
-    "EU AI Act",
-    "KI-Steckbrief",
-    "Datenschutz-Folgenabschätzung",
-    "DSFA",
-    "Custom GPT",
-    "Academic AI",
-    "Österreich",
-    "Best Practice",
-    "AI Assessment",
-    "Higher Education"
+    "KI-Governance", "Hochschule", "Universität", "Datenschutz",
+    "DSGVO", "EU AI Act", "KI-Steckbrief", "DSFA", "Custom GPT",
+    "Academic AI", "Österreich", "Best Practice", "Higher Education"
   ],
-  "license": {
-    "id": "cc-by-4.0"
-  },
+  "license": { "id": "cc-by-4.0" },
   "upload_type": "software",
   "access_right": "open",
   "language": "deu",
   "related_identifiers": [
     {
       "relation": "isSupplementTo",
-      "identifier": "[GitHub Repository URL]",
+      "identifier": "https://github.com/pholubar/University-AI-Assessment_Tool",
       "scheme": "url"
     },
     {
@@ -54,12 +34,7 @@
       "scheme": "url"
     }
   ],
-  "notes": "Version 0.1 — Diskussionsentwurf. Dieses Framework ist ein offenes Referenzmodell, kein universeller Standard. Universitäten sind eingeladen, es zu adaptieren, zu erweitern oder abzulehnen. Der Prompt-Code steht unter MIT-Lizenz, die Dokumentation und das Best-Practice-Modell unter CC BY 4.0.",
-  "version": "0.1",
-  "publication_date": "[DATUM EINTRAGEN]",
-  "communities": [
-    {
-      "identifier": "zenodo"
-    }
-  ]
+  "notes": "Version 0.1 — Diskussionsentwurf. DOI: https://doi.org/10.5281/zenodo.20258614",
+  "version": "0.2",
+  "publication_date": "2026-05-17"
 }
