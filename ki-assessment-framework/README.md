@@ -3,7 +3,7 @@
 **Version:** 0.1 — Diskussionsentwurf  
 **Sprache:** Deutsch (primär) / English (secondary)  
 **Lizenz:** MIT (Prompt-Code) · CC BY 4.0 (Dokumentation & Best-Practice-Modell)  
-**Zenodo DOI:** *[wird nach erster Veröffentlichung ergänzt]*
+**Zenodo DOI:** *10.5281/zenodo.20258614*
 
 ---
 
@@ -131,9 +131,11 @@ Ausführliche Hinweise: [`governance/contributing.md`](governance/contributing.m
 ## Zitierhinweis
 
 ```
-KI-Assessment Framework für Universitäten (2025).
+KI-Assessment Framework für Universitäten (2026).
+Peter Holubar
+BOKU University Vienna
 Version 0.1 — Diskussionsentwurf.
-GitHub: [URL] | Zenodo DOI: [DOI]
+GitHub: [https://github.com/pholubar/University-AI-Assessment_Too] | Zenodo DOI: [10.5281/zenodo.20258614]
 Lizenz: MIT (Prompt) / CC BY 4.0 (Dokumentation)
 ```
 
