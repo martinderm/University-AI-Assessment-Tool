@@ -1,0 +1,53 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Peter Holubar
+BOKU University Vienna
+
+---
+
+Scope of this license:
+This CC BY 4.0 License applies to all documentation, model content, templates,
+and examples in this repository, specifically:
+- best-practice-model/
+- docs/
+- templates/
+- examples/
+- governance/
+- README.md
+- CHANGELOG.md
+
+The prompt code in /prompt/ is licensed under MIT. See LICENSE-MIT.txt.
+
+---
+
+You are free to:
+
+  Share — copy and redistribute the material in any medium or format
+  Adapt — remix, transform, and build upon the material for any purpose,
+          even commercially
+
+Under the following terms:
+
+  Attribution — You must give appropriate credit, provide a link to the
+  license, and indicate if changes were made. You may do so in any reasonable
+  manner, but not in any way that suggests the licensor endorses you or
+  your use.
+
+---
+
+Suggested attribution:
+
+  Holubar, P. (2026). KI-Assessment Framework für Universitäten —
+  Custom GPT Systemprompt und Best-Practice-Modell. Version 0.1.
+  BOKU University Vienna.
+  GitHub: https://github.com/pholubar/University-AI-Assessment-Tool
+  DOI: https://doi.org/10.5281/zenodo.20258614
+  Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+---
+
+Full license text:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Summary:
+https://creativecommons.org/licenses/by/4.0/
