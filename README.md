@@ -49,7 +49,7 @@ Das Framework berücksichtigt:
 
 ## Version und Lizenz
 
-**Version:** 0.1 — Diskussionsentwurf  
+**Version:** 0.2 — Diskussionsentwurf  
 **Prompt-Code:** MIT License  
 **Dokumentation & Best-Practice-Modell:** CC BY 4.0  
 **Zenodo DOI:** [`10.5281/zenodo.20258614`](https://doi.org/10.5281/zenodo.20258614)
