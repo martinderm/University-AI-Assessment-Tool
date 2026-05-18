@@ -30,7 +30,7 @@ Es ersetzt **nicht**: DSFA, rechtliche Prüfungen oder institutionelle Entscheid
 | Best-Practice-Modell |([best-practice-model/model-v01.md](https://github.com/pholubar/University-AI-Assessment-Tool/blob/main/github-upload-v03/best-practice-model/model-v01.md)) |
 | Leere Steckbrief-Vorlage |[ki-steckbrief-template.md](https://github.com/pholubar/University-AI-Assessment-Tool/blob/main/github-upload-v03/templates/ki-steckbrief-template.md)|
 | DSFA-Vorbereitung | [templates/dsfa-vorbereitung-template.md](https://github.com/pholubar/University-AI-Assessment-Tool/blob/main/github-upload-v03/templates/dsfa-vorbereitung-template.md) |
-| Beispiel-Steckbrief | [`examples/example-gpai-system.md`](examples/example-gpai-system.md) |
+| Beispiel-Steckbrief | [examples/example-gpai-system.md] (https://github.com/pholubar/University-AI-Assessment-Tool/blob/main/github-upload-v03/examples/example-gpai-system.md) |
 | Adaptionsleitfaden | [`docs/adaptation-guide.md`](docs/adaptation-guide.md) |
 | Wie beitragen? | [`governance/contributing.md`](governance/contributing.md) |
 
