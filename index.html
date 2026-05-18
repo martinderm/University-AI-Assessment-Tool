@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University AI Assessment Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a3a5c;
+  --blue: #2e5f8a;
+  --ink: #2a2a2a;
+  --muted: #5a5a5a;
+  --border: #d8d4cc;
+  --bg: #faf9f6;
+  --paper: #f3f1ec;
+  --green: #1a5c2e;
+  --amber: #7a5000;
+  --red-text: #8b1a1a;
+  --code-bg: #f0ede8;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7;}
+.page{max-width:860px;margin:0 auto;padding:0 2rem;}
+header{border-bottom:2px solid var(--navy);padding:2rem 0 1.2rem;margin-bottom:3rem;}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem;flex-wrap:wrap;}
+.site-title{font-family:'Source Serif 4',serif;font-size:1.5rem;font-weight:600;color:var(--navy);line-height:1.2;}
+.site-subtitle{font-size:0.88rem;color:var(--muted);margin-top:0.2rem;}
+.header-meta{text-align:right;font-size:0.78rem;color:var(--muted);font-family:'Source Code Pro',monospace;line-height:1.8;}
+.header-meta a{color:var(--blue);text-decoration:none;}
+.header-meta a:hover{text-decoration:underline;}
+nav{margin-top:1rem;display:flex;gap:1.5rem;flex-wrap:wrap;}
+nav a{font-size:0.85rem;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px;transition:all 0.15s;}
+nav a:hover{color:var(--navy);border-bottom-color:var(--navy);}
+.abstract{background:var(--paper);border-left:3px solid var(--navy);padding:1.5rem 1.8rem;margin-bottom:3rem;font-size:0.95rem;color:var(--ink);line-height:1.75;}
+.abstract strong{color:var(--navy);}
+section{margin-bottom:3rem;padding-bottom:3rem;border-bottom:1px solid var(--border);}
+section:last-of-type{border-bottom:none;}
+h2{font-family:'Source Serif 4',serif;font-size:1.25rem;font-weight:600;color:var(--navy);margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);}
+h3{font-size:0.92rem;font-weight:600;color:var(--ink);margin:1.2rem 0 0.4rem;}
+p{font-size:0.92rem;color:var(--muted);margin-bottom:0.8rem;line-height:1.75;}
+p:last-child{margin-bottom:0;}
+table{width:100%;border-collapse:collapse;font-size:0.85rem;margin:1rem 0;}
+th{text-align:left;font-weight:600;color:var(--navy);padding:0.5rem 0.8rem;background:var(--paper);border:1px solid var(--border);font-size:0.8rem;}
+td{padding:0.5rem 0.8rem;border:1px solid var(--border);color:var(--muted);vertical-align:top;}
+tr:nth-child(even) td{background:var(--paper);}
+.tl{display:inline-flex;align-items:center;gap:0.4rem;}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0;}
+.dot.g{background:#22a355;}.dot.y{background:#d4860a;}.dot.r{background:#c0392b;}
+.tl-label{font-size:0.82rem;}
+.tl-label.g{color:var(--green);}.tl-label.y{color:var(--amber);}.tl-label.r{color:var(--red-text);}
+code{font-family:'Source Code Pro',monospace;font-size:0.82rem;background:var(--code-bg);padding:0.1rem 0.4rem;border-radius:2px;color:var(--navy);}
+a{color:var(--blue);}
+a:hover{text-decoration:none;}
+.btn-row{display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1.5rem;}
+.btn{display:inline-block;padding:0.5rem 1.2rem;font-size:0.85rem;font-weight:600;text-decoration:none;border-radius:2px;transition:all 0.15s;}
+.btn-primary{background:var(--navy);color:#fff;}
+.btn-primary:hover{background:var(--blue);}
+.btn-secondary{background:transparent;color:var(--navy);border:1px solid var(--navy);}
+.btn-secondary:hover{background:var(--paper);}
+.notation{display:grid;grid-template-columns:repeat(2,1fr);gap:0.5rem;margin:1rem 0;}
+.notation-item{display:flex;align-items:flex-start;gap:0.6rem;font-size:0.84rem;padding:0.6rem;background:var(--paper);border:1px solid var(--border);}
+.notation-tag{font-family:'Source Code Pro',monospace;font-size:0.75rem;color:var(--navy);white-space:nowrap;padding-top:0.05rem;flex-shrink:0;}
+.notation-desc{color:var(--muted);line-height:1.5;}
+.cite-box{background:var(--paper);border:1px solid var(--border);padding:1rem 1.2rem;font-family:'Source Code Pro',monospace;font-size:0.78rem;color:var(--muted);line-height:1.8;white-space:pre-wrap;word-break:break-all;}
+.note{background:var(--paper);border-left:3px solid var(--border);padding:0.8rem 1rem;font-size:0.84rem;color:var(--muted);font-style:italic;margin:1rem 0;}
+footer{border-top:2px solid var(--navy);padding:1.5rem 0;margin-top:1rem;font-size:0.8rem;color:var(--muted);line-height:1.8;}
+footer a{color:var(--blue);}
+@media(max-width:600px){.header-top{flex-direction:column;}.header-meta{text-align:left;}.notation{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="header-top">
+    <div>
+      <div class="site-title">University AI Assessment Tool</div>
+      <div class="site-subtitle">A Modular Open-Source Framework for AI Governance in Higher Education</div>
+    </div>
+    <div class="header-meta">
+      Version 0.3 · May 2026<br>
+      DOI: <a href="https://doi.org/10.5281/zenodo.20258614" target="_blank">10.5281/zenodo.20258614</a><br>
+      Peter Holubar · BOKU University<br>
+      <a href="https://orcid.org/0000-0003-1613-6466" target="_blank">ORCID 0000-0003-1613-6466</a>
+    </div>
+  </div>
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#methodology">Methodology</a>
+    <a href="#modules">Modules</a>
+    <a href="#legal">Legal Basis</a>
+    <a href="#use">How to Use</a>
+    <a href="#deutsch">Deutsch</a>
+    <a href="https://github.com/pholubar/University-AI-Assessment-Tool" target="_blank">GitHub ↗</a>
+  </nav>
+</header>
+
+<div class="abstract">
+  <strong>Abstract.</strong> The University AI Assessment Tool is an open-source modular framework for the structured assessment of AI systems in higher education institutions. It supports data protection officers, AI managers, and university leadership in documenting AI systems, identifying risks and documentation gaps, preparing Data Protection Impact Assessments, and evaluating systems against a university-specific Best Practice Model. The framework is grounded in the EU AI Act, GDPR, Austrian data protection law, and international governance frameworks (NIST AI RMF, UNESCO, ENISA, Council of Europe). It is implemented as a configurable system prompt for deployment in institutional AI environments and released under MIT and CC BY 4.0 licenses.
+</div>
+
+<section id="overview">
+  <h2>Overview</h2>
+  <p>Universities deploying AI systems face significant governance challenges. Data protection officers encounter systems with incomplete documentation, legal frameworks impose obligations that are difficult to operationalize, and existing assessment tools are designed for commercial contexts that do not address the distinctive features of academic institutions — academic freedom, scientific integrity, the structural vulnerability of students, and the epistemic responsibilities of knowledge-producing institutions.</p>
+  <p>This framework provides a structured, multi-stage assessment methodology deployable as a Tailored AI within the Academic AI platform used by more than 30 Austrian universities, or as a system prompt in any compatible large language model environment.</p>
+  <table>
+    <tr><th>Property</th><th>Value</th></tr>
+    <tr><td>Current version</td><td>0.3 (May 2026)</td></tr>
+    <tr><td>Primary deployment</td><td>Academic AI (ChatGPT on Azure Secure Landing Zone)</td></tr>
+    <tr><td>Output languages</td><td>German (primary) and English (automatic)</td></tr>
+    <tr><td>License (prompt code)</td><td>MIT</td></tr>
+    <tr><td>License (documentation)</td><td>CC BY 4.0</td></tr>
+    <tr><td>Repository</td><td><a href="https://github.com/pholubar/University-AI-Assessment-Tool" target="_blank">github.com/pholubar/University-AI-Assessment-Tool</a></td></tr>
+    <tr><td>Zenodo DOI</td><td><a href="https://doi.org/10.5281/zenodo.20258614" target="_blank">10.5281/zenodo.20258614</a></td></tr>
+  </table>
+</section>
+
+<section id="methodology">
+  <h2>Methodology</h2>
+  <h3>Traffic light system</h3>
+  <p>The traffic light system evaluates documentation quality and transparency for individual criteria — not the AI system as a whole. A green rating means information is present and verifiable, not that the system is approved for deployment.</p>
+  <table>
+    <tr><th>Rating</th><th>Meaning</th><th>Consequence</th></tr>
+    <tr>
+      <td><span class="tl"><span class="dot g"></span><span class="tl-label g">Green</span></span></td>
+      <td>Information present, verifiable, consistent</td>
+      <td>No immediate clarification needed</td>
+    </tr>
+    <tr>
+      <td><span class="tl"><span class="dot y"></span><span class="tl-label y">Yellow</span></span></td>
+      <td>Incomplete, contradictory, or vendor claim only</td>
+      <td>Full fact sheet required</td>
+    </tr>
+    <tr>
+      <td><span class="tl"><span class="dot r"></span><span class="tl-label r">Red</span></span></td>
+      <td>Essential information missing or unavailable</td>
+      <td>Fact sheet + DPIA preparation + DPO consultation</td>
+    </tr>
+  </table>
+
+  <h3>Source notation</h3>
+  <p>All factual claims in generated outputs carry one of four labels to make their epistemic status visible:</p>
+  <div class="notation">
+    <div class="notation-item">
+      <span class="notation-tag">[Documented]</span>
+      <span class="notation-desc">Verifiable from contracts or official independent sources</span>
+    </div>
+    <div class="notation-item">
+      <span class="notation-tag">[Vendor Claim]</span>
+      <span class="notation-desc">From provider documentation — not independently verified</span>
+    </div>
+    <div class="notation-item">
+      <span class="notation-tag">[Assessment]</span>
+      <span class="notation-desc">Derived from available information — plausible, not verified</span>
+    </div>
+    <div class="notation-item">
+      <span class="notation-tag">[Unclear]</span>
+      <span class="notation-desc">Information not available or contradictory — explicit finding</span>
+    </div>
+  </div>
+
+  <h3>Best Practice Model</h3>
+  <p>The normative core is a four-dimensional Best Practice Model with 19 criteria, inductively derived from applicable law and governance frameworks. It describes an institutional target state — not a compliance minimum.</p>
+  <table>
+    <tr><th>Dimension</th><th>Criteria</th><th>Distinctive feature</th></tr>
+    <tr><td>1. Legal Foundations</td><td>6</td><td>Binary assessment: obligation met or not. Non-fulfilment is a legal violation, not a quality deficit.</td></tr>
+    <tr><td>2. Documentation &amp; Transparency</td><td>5</td><td>Evaluated from the operator perspective: is available information sufficient for responsible deployment?</td></tr>
+    <tr><td>3. Institutional Governance</td><td>6</td><td>Qualitative assessment of institutional maturity, not binary compliance.</td></tr>
+    <tr><td>4. Academic Values</td><td>5</td><td>Academic freedom, scientific integrity, epistemic integrity, student protection, institutional autonomy. Absent from all existing general-purpose AI governance frameworks.</td></tr>
+  </table>
+</section>
+
+<section id="modules">
+  <h2>Modules</h2>
+  <table>
+    <tr><th>Module</th><th>Function</th><th>Trigger</th></tr>
+    <tr><td><strong>Module 0</strong> — Onboarding</td><td>Language detection, six-option menu, smart skip on direct system name input</td><td>Vague input</td></tr>
+    <tr><td><strong>Stage 1</strong> — Quick Check</td><td>Nine trigger questions, traffic light result, one-page output</td><td>Always</td></tr>
+    <tr><td><strong>Stage 2</strong> — AI Fact Sheet</td><td>Layer A: user information. Layer B: DPO preparation with legal references, algorithmic score A–E</td><td>Yellow or Red</td></tr>
+    <tr><td><strong>Stage 3</strong> — Summary</td><td>Seven key statements, automatic bilingual output (DE + EN)</td><td>After Stage 2</td></tr>
+    <tr><td><strong>Module D</strong> — DPIA Preparation</td><td>Austrian DPIA whitelist screening, risk scoring (1–3 × 1–3), mitigation measures</td><td>Red or high-risk</td></tr>
+    <tr><td><strong>Module E</strong> — Fundamental Rights</td><td>Art. 27 EU AI Act. Seven Charter rights, university-specific value conflicts</td><td>High-risk system</td></tr>
+    <tr><td><strong>Module F</strong> — Best Practice</td><td>All 19 criteria, qualitative overall picture, no aggregate scoring</td><td>After Stage 2</td></tr>
+  </table>
+  <div class="note">Every output concludes with a mandatory bilingual Governance Transition Statement. The framework does not replace institutional decision-making.</div>
+</section>
+
+<section id="legal">
+  <h2>Legal and Regulatory Basis</h2>
+  <table>
+    <tr><th>Source</th><th>Relevance</th></tr>
+    <tr><td>EU AI Act (Reg. 2024/1689/EU)</td><td>Risk classification, operator obligations (Art. 26), fundamental rights impact assessment (Art. 27), AI competence (Art. 4), GPAI transparency (Arts. 50, 53)</td></tr>
+    <tr><td>GDPR (Reg. 2016/679/EU)</td><td>Records of processing (Art. 30), DPIA (Art. 35), data processing agreements (Art. 28), automated decisions (Art. 22)</td></tr>
+    <tr><td>Austrian DSG + DSFA-AV (BGBl. II Nr. 108/2018)</td><td>National GDPR implementation; DPIA whitelist including scientific research exemption</td></tr>
+    <tr><td>ArbVG (Austrian Labour Constitution Act)</td><td>Works council co-determination for AI systems affecting working conditions</td></tr>
+    <tr><td>RTR KI-Servicestelle</td><td>Austrian AI supervisory authority</td></tr>
+    <tr><td>TÜV AUSTRIA/RTR Technical Documentation Guidelines v1.3 (2025)</td><td>Technical documentation standards; adapted to operator perspective (CC BY 4.0)</td></tr>
+    <tr><td>NIST AI RMF (2023) + Generative AI Profile (2024)</td><td>Governance functions; bias and fairness measurement</td></tr>
+    <tr><td>UNESCO Recommendation on AI Ethics (2023)</td><td>Human rights perspective; educational context</td></tr>
+    <tr><td>Council of Europe Framework Convention on AI (2024)</td><td>Accountability, auditability, accessible remedies</td></tr>
+    <tr><td>ENISA Multilayer Framework for AI Cybersecurity (2023)</td><td>Six trustworthiness dimensions</td></tr>
+    <tr><td>ÖAWI Guidelines for Good Scientific Practice</td><td>Scientific integrity dimension (Dimension 4)</td></tr>
+  </table>
+</section>
+
+<section id="use">
+  <h2>How to Use</h2>
+  <h3>Deployment in Academic AI</h3>
+  <p>Download <code>prompt/system-prompt-v03.md</code> from the repository. Paste the content into the Instructions field of a new Tailored AI in your institutional Academic AI instance. Optionally upload the Best Practice Model and templates as knowledge base files (convert <code>.md</code> to <code>.txt</code> for compatibility).</p>
+
+  <h3>Standalone use</h3>
+  <p>The system prompt is compatible with any large language model environment. For full functionality including automatic web search for vendor documentation, deployment in Claude.ai is recommended.</p>
+
+  <h3>Adaptation</h3>
+  <p>Fork the repository and adapt to your institutional governance structures. Fields marked <code>[Von Institution einzutragen]</code> are placeholders for institution-specific content. The CC BY 4.0 license requires attribution; the MIT license on the prompt code imposes no further restrictions.</p>
+
+  <div class="btn-row">
+    <a href="https://github.com/pholubar/University-AI-Assessment-Tool" class="btn btn-primary" target="_blank">GitHub Repository</a>
+    <a href="https://github.com/pholubar/University-AI-Assessment-Tool/blob/main/prompt/system-prompt-v03.md" class="btn btn-secondary" target="_blank">System Prompt v0.3</a>
+    <a href="https://github.com/pholubar/University-AI-Assessment-Tool/blob/main/best-practice-model/model-v01.md" class="btn btn-secondary" target="_blank">Best Practice Model</a>
+    <a href="https://doi.org/10.5281/zenodo.20258614" class="btn btn-secondary" target="_blank">Zenodo Record</a>
+  </div>
+
+  <h3>Citation</h3>
+  <div class="cite-box">Holubar, P. (2026). University AI Assessment Tool: A Modular Open-Source
+Framework for AI Governance in Higher Education. Version 0.3.
+BOKU University.
+GitHub: https://github.com/pholubar/University-AI-Assessment-Tool
+DOI: https://doi.org/10.5281/zenodo.20258614
+License: MIT (prompt) / CC BY 4.0 (documentation)</div>
+</section>
+
+<section id="deutsch">
+  <h2>Für österreichische Universitäten</h2>
+  <p>Das University AI Assessment Tool wurde an der BOKU University entwickelt und richtet sich primär an Datenschutzbeauftragte, KI-Verantwortliche und Universitätsleitungen österreichischer Hochschulen. Es ist als Custom GPT im Academic AI (ChatGPT auf Azure Secure Landing Zone) einsetzbar, das von mehr als 30 österreichischen Universitäten genutzt wird.</p>
+  <p>Das Framework basiert auf EU AI Act, DSGVO, österreichischem DSG und der DSFA-Ausnahmenverordnung (DSFA-AV, BGBl. II Nr. 108/2018). Die zuständige österreichische KI-Aufsichtsbehörde ist die RTR KI-Servicestelle. Alle Outputs werden automatisch auf Deutsch und Englisch generiert.</p>
+  <table>
+    <tr><th>Kontakt / Ressource</th><th></th></tr>
+    <tr><td>Autor</td><td>Peter Holubar, BOKU University · <a href="mailto:peter.holubar@boku.ac.at">peter.holubar@boku.ac.at</a></td></tr>
+    <tr><td>ORCID</td><td><a href="https://orcid.org/0000-0003-1613-6466" target="_blank">0000-0003-1613-6466</a></td></tr>
+    <tr><td>RTR KI-Servicestelle</td><td><a href="https://www.rtr.at/rtr/service/ki-servicestelle/" target="_blank">rtr.at/ki-servicestelle</a> · <a href="mailto:ki@rtr.at">ki@rtr.at</a></td></tr>
+    <tr><td>Datenschutzbehörde (AT)</td><td><a href="https://www.dsb.gv.at" target="_blank">dsb.gv.at</a></td></tr>
+    <tr><td>Lizenz</td><td>MIT (Prompt-Code) · CC BY 4.0 (Dokumentation)</td></tr>
+    <tr><td>Beitragen</td><td><a href="https://github.com/pholubar/University-AI-Assessment-Tool/blob/main/governance/contributing.md" target="_blank">contributing.md</a></td></tr>
+  </table>
+</section>
+
+<footer>
+  University AI Assessment Tool · Version 0.3 · 2026 ·
+  <a href="https://github.com/pholubar/University-AI-Assessment-Tool" target="_blank">GitHub</a> ·
+  <a href="https://doi.org/10.5281/zenodo.20258614" target="_blank">DOI 10.5281/zenodo.20258614</a> ·
+  Peter Holubar, BOKU University ·
+  MIT / CC BY 4.0
+</footer>
+
+</div>
+</body>
+</html>
