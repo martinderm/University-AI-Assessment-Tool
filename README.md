@@ -32,7 +32,7 @@ Es ersetzt **nicht**: DSFA, rechtliche Prüfungen oder institutionelle Entscheid
 | DSFA-Vorbereitung | [templates/dsfa-vorbereitung-template.md](https://github.com/pholubar/University-AI-Assessment-Tool/blob/main/github-upload-v03/templates/dsfa-vorbereitung-template.md) |
 | Beispiel-Steckbrief | [examples/example-gpai-system.md](https://github.com/pholubar/University-AI-Assessment-Tool/blob/main/github-upload-v03/examples/example-gpai-system.md) |
 | Adaptionsleitfaden | [docs/adaptation-guide.md](https://github.com/pholubar/University-AI-Assessment-Tool/blob/main/github-upload-v03/docs/adaptation-guide.md)) |
-| Wie beitragen? | [`governance/contributing.md`](governance/contributing.md) |
+| Wie beitragen? | [`governance/contributing.md`](https://github.com/pholubar/University-AI-Assessment-Tool/blob/main/github-upload-v03/governance/contributing.md) |
 
 ---
 
