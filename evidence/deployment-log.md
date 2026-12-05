@@ -46,11 +46,13 @@ in der Academic-AI-Oberfläche nicht als freigegeben erscheint.
 | 2026-12-05 (Uhrzeit nicht übermittelt) | Tailored AI anlegen | `POST /api/v1/tailored-ai/` | execute (durch Nutzer, extern) | 201 Created; ID `d219a578-6b4f-4386-baf6-727a8d01653d` | — | 1817 | ausstehend | Name 19/50, Summary 61/100; keine Secrets geloggt |
 |  | `list-models` | `GET /api/v1/llm/models` | dry-run |  |  |  |  |  |
 |  | `list-tailored-ais` | `GET /api/v1/tailored-ai/` | dry-run |  |  |  |  |  |
-| 2026-12-05 (Uhrzeit nicht übermittelt) | Knowledge Base anlegen | `POST /api/v1/knowledge-base/` | execute (extern) | KB-ID `3a9dbba0-41f5-41f1-9348-84a5aec0c5c8` | — | — | created | 6 Dateien aus `knowledge-base/upload/` |
-| 2026-12-05 (Uhrzeit nicht übermittelt) | Ingestion | `POST /api/v1/knowledge-base/3a9dbba0-…/ingest` | execute (extern) | abgeschlossen | — | — | ready | vor dem Testlauf |
-|  | KB verknüpfen | `POST /api/v1/tailored-ai/{id}/knowledge-base` | — | laut Testlauf wirksam (18–24 Zitate) | — | — | ready | Verknüpfung nicht separat belegt |
+| 2026-12-05 (extern) | Knowledge Base anlegen | `POST /api/v1/knowledge-base/` | execute (extern) | KB-ID `3a9dbba0-41f5-41f1-9348-84a5aec0c5c8` | — | — | created | 6 Dateien aus `knowledge-base/upload/` |
+| 2026-12-05 (extern) | Ingestion | `POST /api/v1/knowledge-base/3a9dbba0-…/ingest` | execute (extern) | abgeschlossen | — | — | ready | vor dem Testlauf |
+| 2026-12-05 | KB verknüpfen | `POST /api/v1/tailored-ai/{id}/knowledge-base` | execute (extern) | verknüpft (GET zeigt 1 KB) | — | — | ready | Verknüpfung im Objekt bestätigt |
 | 2026-12-05 | Testfälle 1-3 (Erstlauf) | `POST /api/v1/llm/chat` | execute (extern) | 3 × HTTP 200; 1 hartes FAIL, 2 TEILWEISE | `gpt-5` | 1817 | ready | `evidence/test-evidence.md`, Rohdaten `evidence/raw/*.json` |
 | 2026-12-05 | Prompt nachgeschärft | — | lokal | 1900/2000 Zeichen | — | 1900 | ready | Zweiter Lauf ausstehend |
+| 2026-12-05 13:07 +01:00 | Prompt im API-Objekt aktualisiert | `PUT /api/v1/tailored-ai/d219a578-…` | execute (diese Session) | **200 OK**, `data.systemPrompt` 1900 Zeichen | — | 1900 | ready | Nur `systemPrompt` gesendet; `name` 19/61 unverändert |
+| 2026-12-05 13:07 +01:00 | Update verifiziert | `GET /api/v1/tailored-ai/d219a578-…` | execute (diese Session) | **200 OK**, gespeicherter Prompt 1900 Zeichen, 1 KB | — | 1900 | ready | Zeichenzahl identisch mit lokaler Datei |
 
 ## Was ein Eintrag belegen muss
 
@@ -62,12 +64,11 @@ in der Academic-AI-Oberfläche nicht als freigegeben erscheint.
 
 ## Offene Punkte
 
-- Der Create-Call und der Testlauf wurden am 2026-12-05 extern durch den Nutzer
-  ausgeführt (Create 201, Tests 3 × 200). Diese Session hat keinen API-Aufruf
-  gemacht.
+- Create-Call, Knowledge Base und der Testlauf liefen am 2026-12-05 extern
+  durch den Nutzer (Create 201, Tests 3 × 200). Aus dieser Session stammt nur
+  der Prompt-Update-Call (PUT, 200) samt Verifikation (GET, 200).
 - Der Erstlauf ist **failed** (`evidence/test-evidence.md`); der Prompt wurde
-  auf 1.900 Zeichen nachgeschärft, ein zweiter Lauf steht aus.
-- Die KB-Verknüpfung ist nur indirekt belegt (Zitate im Testlauf), nicht durch
-  einen eigenen Log-Eintrag.
+  auf 1.900 Zeichen nachgeschärft und im API-Objekt aktualisiert. Der zweite
+  Testlauf steht aus.
 - Kein Eintrag darf als Freigabe gelesen werden. Das Log dokumentiert Technik,
   nicht Governance.
