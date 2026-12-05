@@ -37,10 +37,10 @@
     "tailored_ai_id": "d219a578-6b4f-4386-baf6-727a8d01653d",
     "api_client_id": null,
     "model": null,
-    "knowledge_base_ids": [],
-    "deployment_status": "created_kb_pending",
+    "knowledge_base_ids": ["3a9dbba0-41f5-41f1-9348-84a5aec0c5c8"],
+    "deployment_status": "api_deployed",
     "system_prompt": "prompt/system-prompt-boku-2000.md",
-    "system_prompt_char_count": 1817,
+    "system_prompt_char_count": 1900,
     "system_prompt_limit": 2000
   },
   "boku_governance": {
@@ -59,14 +59,15 @@
       "tests/zoom-ai-companion.md",
       "tests/audiomoth-birdnet.md"
     ],
-    "status": "not_run",
+    "status": "failed",
     "data_policy": "Nur oeffentliche oder synthetische Eingaben; keine personenbezogenen, vertraulichen oder pruefungsrelevanten Daten."
   },
   "evidence": [
     "evidence/adr-2000-char-limit.md",
     "evidence/deployment-log.md",
     "evidence/gap-analysis-bv.md",
-    "evidence/test-evidence-template.md"
+    "evidence/test-evidence-template.md",
+    "evidence/test-evidence.md"
   ],
   "approved_at": null,
   "approved_by": null,

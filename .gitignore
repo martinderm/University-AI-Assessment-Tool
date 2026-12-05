@@ -2,6 +2,9 @@
 .agents/session.lock
 .agents/session.lock.guard
 
+# Raw test responses: large, local evidence only; summarised in evidence/test-evidence.md
+evidence/raw/
+
 # Local secrets
 config/.env
 

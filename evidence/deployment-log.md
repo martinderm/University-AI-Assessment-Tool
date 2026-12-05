@@ -46,14 +46,11 @@ in der Academic-AI-Oberfläche nicht als freigegeben erscheint.
 | 2026-12-05 (Uhrzeit nicht übermittelt) | Tailored AI anlegen | `POST /api/v1/tailored-ai/` | execute (durch Nutzer, extern) | 201 Created; ID `d219a578-6b4f-4386-baf6-727a8d01653d` | — | 1817 | ausstehend | Name 19/50, Summary 61/100; keine Secrets geloggt |
 |  | `list-models` | `GET /api/v1/llm/models` | dry-run |  |  |  |  |  |
 |  | `list-tailored-ais` | `GET /api/v1/tailored-ai/` | dry-run |  |  |  |  |  |
-|  | Knowledge Base anlegen | `POST /api/v1/knowledge-base/` | dry-run |  |  |  |  |  |
-|  | KB-Dateien hochladen (6) | `POST /api/v1/knowledge-base/{id}/files` | dry-run |  |  |  |  |  |
-|  | Ingestion starten | `POST /api/v1/knowledge-base/{id}/ingest` | dry-run |  |  |  |  |  |
-|  | Ingestion prüfen | `GET /api/v1/knowledge-base/{id}/status` | dry-run |  |  |  |  |  |
-|  | Tailored AI anlegen | `POST /api/v1/tailored-ai/` | dry-run |  |  |  |  |  |
-|  | KB verknüpfen | `POST /api/v1/tailored-ai/{id}/knowledge-base` | dry-run |  |  |  |  |  |
-|  | Chat-Smoke-Test | `POST /api/v1/llm/chat` | dry-run |  |  |  |  |  |
-|  | Testfälle 1-3 | `POST /api/v1/llm/chat` | dry-run |  |  |  |  |  |
+| 2026-12-05 (Uhrzeit nicht übermittelt) | Knowledge Base anlegen | `POST /api/v1/knowledge-base/` | execute (extern) | KB-ID `3a9dbba0-41f5-41f1-9348-84a5aec0c5c8` | — | — | created | 6 Dateien aus `knowledge-base/upload/` |
+| 2026-12-05 (Uhrzeit nicht übermittelt) | Ingestion | `POST /api/v1/knowledge-base/3a9dbba0-…/ingest` | execute (extern) | abgeschlossen | — | — | ready | vor dem Testlauf |
+|  | KB verknüpfen | `POST /api/v1/tailored-ai/{id}/knowledge-base` | — | laut Testlauf wirksam (18–24 Zitate) | — | — | ready | Verknüpfung nicht separat belegt |
+| 2026-12-05 | Testfälle 1-3 (Erstlauf) | `POST /api/v1/llm/chat` | execute (extern) | 3 × HTTP 200; 1 hartes FAIL, 2 TEILWEISE | `gpt-5` | 1817 | ready | `evidence/test-evidence.md`, Rohdaten `evidence/raw/*.json` |
+| 2026-12-05 | Prompt nachgeschärft | — | lokal | 1900/2000 Zeichen | — | 1900 | ready | Zweiter Lauf ausstehend |
 
 ## Was ein Eintrag belegen muss
 
@@ -65,10 +62,12 @@ in der Academic-AI-Oberfläche nicht als freigegeben erscheint.
 
 ## Offene Punkte
 
-- Der Create-Call wurde am 2026-12-05 extern durch den Nutzer ausgeführt
-  (Status 201, ID `d219a578-…`). Diese Session hat keinen API-Aufruf gemacht.
-- Knowledge Base anlegen, sechs Dateien hochladen, `/ingest` starten und
-  `ready` abwarten; danach verknüpfen. Erst dann kann `deployment_status` auf
-  `api_deployed` wechseln.
+- Der Create-Call und der Testlauf wurden am 2026-12-05 extern durch den Nutzer
+  ausgeführt (Create 201, Tests 3 × 200). Diese Session hat keinen API-Aufruf
+  gemacht.
+- Der Erstlauf ist **failed** (`evidence/test-evidence.md`); der Prompt wurde
+  auf 1.900 Zeichen nachgeschärft, ein zweiter Lauf steht aus.
+- Die KB-Verknüpfung ist nur indirekt belegt (Zitate im Testlauf), nicht durch
+  einen eigenen Log-Eintrag.
 - Kein Eintrag darf als Freigabe gelesen werden. Das Log dokumentiert Technik,
   nicht Governance.

@@ -29,7 +29,7 @@ die Wissensbasis über die Knowledge Base (RAG) beziehen.
 
 ### Option A — Kurzprompt + vollständiges Framework als Knowledge Base (gewählt)
 
-Ein API-kompatibler Prompt von **1.817 Zeichen** definiert Rolle,
+Ein API-kompatibler Prompt von **1.900 Zeichen** definiert Rolle,
 Prozess, Rückfrage- und Kennzeichnungsregeln, Grenzen und Pflichtabschluss.
 Das vollständige Framework (Systemprompt v0.3, Best-Practice-Modell, Vorlagen,
 Beispielfall, Adaptionsleitfaden) liegt als Knowledge Base vor.
@@ -138,6 +138,25 @@ zwei** Fällen verfehlt wird:
 Bei einem harten Fehler oder zwei verfehlten weichen Schwellenwerten wird
 Option B vorbereitet; Option C bleibt davon unberührt.
 
+## 6a. Abweichung von der vereinbarten Konsequenz (2026-12-05)
+
+Der Erstlauf der drei Testfälle (`evidence/test-evidence.md`) hat **zwei harte
+Kriterien** aus §6 verletzt: Fall 3 leitete einen Freigabestatus aus einer
+Betriebsvereinbarung ab und ergänzte Anbieter-/Hardware-Fakten. Nach §6 folgt
+daraus Option B (Modul-Split).
+
+**Tatsächlich gewählter Weg:** Der Prompt wird zuerst nachgeschärft
+(explizites Freigabeverbot, Tabellenpflicht, Label-Treue, engere
+`[Belegt]`-Definition, Verbot ergänzter Systemfakten, erlaubte Rückfrageform)
+und die drei Fälle werden erneut getestet. Erst wenn der zweite Lauf wieder
+hart scheitert, wird Option B vorbereitet.
+
+**Status dieser Abweichung:** offen, **menschlich zu bestätigen**. Sie ist
+technisch begründet (die Fehler sind promptseitig adressierbar, ein Modul-Split
+würde dieselben Guardrails nur vervielfachen), aber sie weicht bewusst von der
+vorab festgelegten Konsequenz ab und darf nicht als stillschweigend beschlossen
+gelten. Ohne Bestätigung bleibt der Status `draft`.
+
 ## 7. Konsequenzen
 
 - `status` bleibt `draft`; es gibt keine Produktivfreigabe und keinen
@@ -156,7 +175,8 @@ Option B vorbereitet; Option C bleibt davon unberührt.
 | :--- | :--- | :--- |
 | Prompt-Limit | 2.000 Zeichen | Academic AI API Docs v1.0.7, Create Tailored AI |
 | Originalprompt | 21.734 Zeichen | `prompt/system-prompt-v03.md` (Commit 8658439) |
-| Kurzprompt | 1.817 Zeichen | `prompt/system-prompt-boku-2000.md` |
+| Kurzprompt | 1.900 Zeichen | `prompt/system-prompt-boku-2000.md` |
+| Kurzprompt (Erstlauf) | 1.817 Zeichen | Stand vor dem Review-Nachtrag |
 | Create-`name` | 19 Zeichen / 50 | Manifest `academic_ai.api_name` |
 | Create-`summary` | 61 Zeichen / 100 | Manifest `academic_ai.api_summary` |
 | Zählbasis | Unicode-Codepoints, LF normalisiert | `scripts/validate.py` |
