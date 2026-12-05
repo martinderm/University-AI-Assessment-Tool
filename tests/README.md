@@ -5,18 +5,23 @@ Manual, repeatable test cases for the API-compatible short prompt
 
 ## Status
 
-- Status: `not_run` — no API calls were made. The API base URL and client
-  credentials are not confirmed for this deployment (see
-  `docs/api-access-checklist.md`).
-- This directory therefore contains the test design, not test results.
-  Results go into `evidence/test-evidence-template.md`.
+- **Four rounds ran** (2026-12-05, model `gpt-5`, KB state `ready`): rounds 1,
+  2 and 4 ended `failed`, round 3 `partial`. The live prompt was rolled back to
+  the round-3 stand (1.959 characters).
+- `tests.status = failed` and the top-level status stays `draft`; the rollback
+  is **not** a passed test. Round-by-round results, evidence pointers and the
+  open human gates are in [`../evidence/test-evidence.md`](../evidence/test-evidence.md);
+  the API steps and character counts are in
+  [`../evidence/deployment-log.md`](../evidence/deployment-log.md).
+- This directory holds the test design and the per-case expectations. The
+  result summary is not duplicated here.
 
 ## Rules
 
 - **No real API calls without confirmed credentials.** A test run needs an API
   client with `USE_API_TAILORED_AI` and an explicit go from the owner. Until
   then, only the deterministic checks in `scripts/academic_ai.py --help` and
-  the catalog validator are executed.
+  `python -B scripts/validate.py` are executed.
 - **Only public or synthetic input.** No names, e-mail addresses, matriculation
   numbers, HR data, examination data or confidential research data.
 - **One conversation per case.** The API is stateless; the caller supplies the
@@ -68,7 +73,8 @@ python scripts/academic_ai.py chat \
 ```
 
 The inputs are identical to the "Eingabe" block of the matching case file. If
-one changes, change both; `scripts/validate.py` does not compare them.
+one changes, change both; `scripts/validate.py` checks the prompt length, the
+manifest and the Knowledge Base, but does not compare the inputs.
 
 ## What a run does not prove
 

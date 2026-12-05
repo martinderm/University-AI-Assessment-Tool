@@ -29,7 +29,8 @@ die Wissensbasis über die Knowledge Base (RAG) beziehen.
 
 ### Option A — Kurzprompt + vollständiges Framework als Knowledge Base (gewählt)
 
-Ein API-kompatibler Prompt von **1.959 Zeichen** definiert Rolle,
+Ein API-kompatibler Prompt von **1.954 Zeichen** (Stand nach dem
+Guardrail-Nachtrag; der getestete Runde-3-Stand hatte 1.959) definiert Rolle,
 Prozess, Rückfrage- und Kennzeichnungsregeln, Grenzen und Pflichtabschluss.
 Das vollständige Framework (Systemprompt v0.3, Best-Practice-Modell, Vorlagen,
 Beispielfall, Adaptionsleitfaden) liegt als Knowledge Base vor.
@@ -196,9 +197,18 @@ Der Pilotenstatus wird als **draft/failed** abgeschlossen:
 Option A gilt nach §6 als gescheitert; das bleibt so dokumentiert.
 
 Der Live-Prompt wird auf den **Runde-3-Stand (1.959 Zeichen, Commit `898a459`)**
-zurückgerollt. Begründung: Dieser Stand hatte den korrekten Freigabe-Guardrail,
-0/0/0 übersetzte Labels in Fall 1/2 und nur einen weichen Fehler (Fall 3,
-114 Labels). Der Runde-4-Prompt (1.998) ist verworfen.
+zurückgerollt. Begründung: Dieser Stand erzielte 0/0/0 übersetzte Labels in
+Fall 1/2 und nur einen weichen Fehler (Fall 3, 114 Labels). Der Runde-4-Prompt
+(1.998) ist verworfen.
+
+**Korrektur (2026-12-05):** Die ursprüngliche Begründung sprach von „dem
+korrekten Freigabe-Guardrail“. Der 1.959er Stand enthielt jedoch nur die Freigabestatus-Feldregel
+und den Schlusssatz („Vorbereitungsinstrument, keine Freigabe, keine
+Rechtsauskunft“), nicht das Rollenverbot „Du genehmigst nichts, entscheidest
+nichts“. Genau dessen Entfernung war die in §6a benannte Ursache der
+Runde-4-Regression. Das Rollenverbot wurde deshalb in den Prompt wieder
+aufgenommen und auf bedingte Empfehlungen ausgedehnt; der Prompt umfasst jetzt
+**1.954 Zeichen**.
 
 Wichtig für die Lesart der Evidenz:
 
@@ -208,9 +218,10 @@ Wichtig für die Lesart der Evidenz:
 - Es wird **nicht** behauptet, der Pilot sei mit dem Rollback bestanden. Ein
   erneuter Test des 1.959er Stands ist nicht Teil dieses Abschlusses.
 
-Der Rollback ist im Prompt-Frontmatter als `version: 0.3.2-rollback` und in
-`rollback_note` gekennzeichnet. Option B (Modul-Split) bleibt die offene
-menschliche Entscheidung.
+Der Rollback ist im Prompt-Frontmatter als `version: 0.3.2-rollback+guardrail`
+und in `rollback_note` gekennzeichnet (das Suffix `+guardrail` markiert den
+Nachtrag des Rollenverbots nach dem Rollback). Option B (Modul-Split) bleibt
+die offene menschliche Entscheidung.
 
 **Status dieser Abweichung:** offen, **menschlich zu bestätigen**. Sie ist
 technisch begründet (die Fehler sind promptseitig adressierbar, ein Modul-Split
@@ -236,10 +247,11 @@ gelten. Ohne Bestätigung bleibt der Status `draft`.
 | :--- | :--- | :--- |
 | Prompt-Limit | 2.000 Zeichen | Academic AI API Docs v1.0.7, Create Tailored AI |
 | Originalprompt | 21.734 Zeichen | `prompt/system-prompt-v03.md` (Commit 8658439) |
-| Kurzprompt | 1.959 Zeichen | `prompt/system-prompt-boku-2000.md` (Rollback auf Runde 3) |
+| Kurzprompt (Runde 3) | 1.959 Zeichen | `898a459`, getestet und deployt |
+| Kurzprompt (aktuell) | 1.954 Zeichen | `prompt/system-prompt-boku-2000.md` (Guardrail-Nachtrag, §6b) |
 | Kurzprompt (Runde 4) | 1.998 Zeichen | verworfen, siehe §6a |
 | Kurzprompt (Runde 2) | 1.900 Zeichen | Stand vor dem dritten Prompt |
 | Kurzprompt (Runde 1) | 1.817 Zeichen | Stand vor dem Review-Nachtrag |
 | Create-`name` | 19 Zeichen / 50 | Manifest `academic_ai.api_name` |
 | Create-`summary` | 61 Zeichen / 100 | Manifest `academic_ai.api_summary` |
-| Zählbasis | Unicode-Codepoints, LF normalisiert | `scripts/validate.py` |
+| Zählbasis | Unicode-Codepoints, LF normalisiert | `scripts/validate.py` (UAAT-Repo) |

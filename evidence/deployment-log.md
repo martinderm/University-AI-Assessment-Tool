@@ -32,7 +32,7 @@ Zugangsdaten und keine vollständigen Response-Bodies.
 | :--- | :--- | :--- |
 | `name` | `UAAT BOKU (Entwurf)` | 50; 19 Zeichen |
 | `summary` | `Entwurf: KI-Steckbrief- und DSFA-Vorarbeit für Universitäten.` | 100; 61 Zeichen |
-| `systemPrompt` | `prompt/system-prompt-boku-2000.md` | 2.000; 1.817 Zeichen |
+| `systemPrompt` | `prompt/system-prompt-boku-2000.md` | 2.000; 1.817 Zeichen (Create), aktuell lokal 1.954 |
 | `tailored_ai_id` | `d219a578-6b4f-4386-baf6-727a8d01653d` | vergeben am 2026-12-05 |
 
 Der Entwurfsstatus steht bewusst in `name` und `summary`, damit das Objekt auch
@@ -79,7 +79,10 @@ in der Academic-AI-Oberfläche nicht als freigegeben erscheint.
 - Runde 1 (1.817), Runde 2 (1.900) und Runde 4 (1.998) sind **failed**,
   Runde 3 (1.959) **partial** (`evidence/test-evidence.md`). Pilot als
   draft/failed abgeschlossen; der Live-Prompt wurde am 2026-12-05 auf den
-  Runde-3-Stand (1.959) zurückgerollt. Option B (Modul-Split) ist eine
-  menschliche Entscheidung.
+  Runde-3-Stand (1.959) zurückgerollt. Der 1.959er Stand enthält die
+  Freigabestatus-Feldregel und den Schlusssatz, aber nicht das Rollenverbot;
+  dieses wurde lokal wieder aufgenommen (1.954 Zeichen, **nicht** deployt und
+  nicht getestet — kein API-Call in diesem Schritt). Option B (Modul-Split) ist
+  eine menschliche Entscheidung.
 - Kein Eintrag darf als Freigabe gelesen werden. Das Log dokumentiert Technik,
   nicht Governance.

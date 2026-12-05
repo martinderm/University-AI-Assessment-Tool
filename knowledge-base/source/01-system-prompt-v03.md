@@ -7,6 +7,13 @@
 **Lizenz:** MIT  
 **Repository:** https://github.com/pholubar/University-AI-Assessment-Tool
 
+> **Deployment-Konfiguration dieses Forks (BOKU Tailored AI, API-Variante):**
+> In dieser Deployment-Variante ist die Websuche deaktiviert; die API führt
+> keine Websuche aus. Das Modul „MODUL WEBSUCHE“ unten bleibt als Referenz für
+> andere Konfigurationen (z. B. den ursprünglichen Custom GPT) erhalten und ist
+> hier **nicht anzuwenden**. Maßgeblich sind der deployte Kurzprompt
+> (`prompt/system-prompt-boku-2000.md`) und die Knowledge Base.
+
 ---
 
 ## POSITIONIERUNG

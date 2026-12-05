@@ -25,14 +25,14 @@
       "title": "UAAT Systemprompt v0.3 (full framework)",
       "license": "MIT",
       "role": "Authoritative process definition: modules 0, Websuche, Stufen 0-3, Module D/E/F, notation and governance handover.",
-      "bytes_note": "Reference original; the API sends the short prompt, this file carries the full detail."
+      "bytes_note": "Reference original; the API sends the short prompt, this file carries the full detail. The Websuche module describes the original Custom-GPT configuration and is not active in this API deployment (no web search); the short prompt binds the model to the Knowledge Base."
     },
     {
       "order": 2,
       "source": "source/02-best-practice-model-v01.md",
       "upload": "upload/02_best-practice-model-v01.txt",
       "upstream_path": "github-upload-v03/best-practice-model/model-v01.md",
-      "title": "Best-Practice-Modell v0.1 (4 dimensions, 19 criteria)",
+      "title": "Best-Practice-Modell v0.1 (4 dimensions, 22 criteria)",
       "license": "CC BY 4.0",
       "role": "Sollzustand and criteria for module F (Best-Practice-Vergleich).",
       "bytes_note": ""

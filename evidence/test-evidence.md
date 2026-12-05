@@ -8,7 +8,8 @@
   4 (1.998) **failed**
 - **Rohantworten:** `evidence/raw/*.json` (lokal, nicht im Repo; Stand Runde 4)
 - **Status:** `tests.status = failed`, Top-Level `draft` (keine Freigabe, kein
-  `approved`); deployter Prompt = Runde-3-Stand 1.959 (Rollback)
+  `approved`); deployter Prompt = Runde-3-Stand 1.959 (Rollback); lokaler
+  Prompt-Stand 1.954 (Rollenverbot wieder aufgenommen, nicht getestet)
 
 ## Runde 1 — Prompt 1.817 (2026-12-05)
 
@@ -329,14 +330,19 @@ Kriterium). `status` bleibt `draft`, `deployment_status` bleibt `api_deployed`.
 Der **deployte Prompt** wurde auf den **Runde-3-Stand (1.959 Zeichen, Commit
 `898a459`)** zurückgerollt: `PUT` 200, `GET` 200 mit 1.959 gespeicherten
 Zeichen. Dieser Stand erzielte in Runde 3 `partial` (Fall 1/2 PASS WITH
-CHANGES, Fall 3 nur Label-Fehler) und enthält den Freigabe-Guardrail.
+CHANGES, Fall 3 nur Label-Fehler). Achtung: Er enthält die
+Freigabestatus-Feldregel und den Schlusssatz, **nicht** aber das Rollenverbot
+„Du genehmigst nichts, entscheidest nichts“ — genau dessen Entfernung war die
+in Runde 4 benannte Ursache. Der Rollback allein behebt den Runde-4-Fehler
+daher nicht; das Rollenverbot wurde am 2026-12-05 zusätzlich wieder
+aufgenommen (Prompt jetzt 1.954 Zeichen, nicht erneut getestet).
 
 Damit gilt: Der Live-Prompt entspricht dem Runde-3-Stand, der formale
 Teststatus bleibt jedoch `failed`. Es wird **nicht** behauptet, der Pilot sei
 bestanden; ein erneuter Test des 1.959er Stands ist nicht Teil des Abschlusses.
 Option B (Modul-Split) bleibt eine offene menschliche Entscheidung.
 
-Frontmatter-Kennzeichnung: `version: 0.3.2-rollback`, `rollback_note`.
+Frontmatter-Kennzeichnung: `version: 0.3.2-rollback+guardrail`, `rollback_note`.
 
 ## Grenzen dieser Auswertung
 
