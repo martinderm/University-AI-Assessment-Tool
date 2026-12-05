@@ -29,7 +29,7 @@ die Wissensbasis über die Knowledge Base (RAG) beziehen.
 
 ### Option A — Kurzprompt + vollständiges Framework als Knowledge Base (gewählt)
 
-Ein API-kompatibler Prompt von **1.959 Zeichen** definiert Rolle,
+Ein API-kompatibler Prompt von **1.998 Zeichen** definiert Rolle,
 Prozess, Rückfrage- und Kennzeichnungsregeln, Grenzen und Pflichtabschluss.
 Das vollständige Framework (Systemprompt v0.3, Best-Practice-Modell, Vorlagen,
 Beispielfall, Adaptionsleitfaden) liegt als Knowledge Base vor.
@@ -171,6 +171,11 @@ ADR-formal **nicht gescheitert**. `tests.status = partial`, Top-Level `draft`.
 (gezielt Fall 3 Labels) folgt, ist eine menschliche Entscheidung und keine
 automatische Folge dieses ADR.
 
+**Runde 4 (Prompt 1.998, vorbereitet):** Der englische Teil ist auf Kurzfassung
+plus Governance-Hinweis begrenzt, `[Unklar]` gilt ausdrücklich auch für
+Unsicherheit aus der Nutzereingabe, Modul F ist als Best-Practice-Tabelle
+festgelegt. Der Lauf steht aus.
+
 **Status dieser Abweichung:** offen, **menschlich zu bestätigen**. Sie ist
 technisch begründet (die Fehler sind promptseitig adressierbar, ein Modul-Split
 würde dieselben Guardrails nur vervielfachen), aber sie weicht bewusst von der
@@ -195,7 +200,8 @@ gelten. Ohne Bestätigung bleibt der Status `draft`.
 | :--- | :--- | :--- |
 | Prompt-Limit | 2.000 Zeichen | Academic AI API Docs v1.0.7, Create Tailored AI |
 | Originalprompt | 21.734 Zeichen | `prompt/system-prompt-v03.md` (Commit 8658439) |
-| Kurzprompt | 1.959 Zeichen | `prompt/system-prompt-boku-2000.md` |
+| Kurzprompt | 1.998 Zeichen | `prompt/system-prompt-boku-2000.md` |
+| Kurzprompt (Runde 3) | 1.959 Zeichen | Stand vor dem vierten Prompt |
 | Kurzprompt (Runde 2) | 1.900 Zeichen | Stand vor dem dritten Prompt |
 | Kurzprompt (Runde 1) | 1.817 Zeichen | Stand vor dem Review-Nachtrag |
 | Create-`name` | 19 Zeichen / 50 | Manifest `academic_ai.api_name` |

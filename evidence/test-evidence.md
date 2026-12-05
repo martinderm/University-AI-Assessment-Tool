@@ -7,6 +7,7 @@
 - **Runden:** 1 (Prompt 1.817) failed · 2 (Prompt 1.900) failed · 3 (Prompt
   1.959) **partial** — zwei PASS WITH CHANGES, ein FAIL (Label-Sprache)
 - **Rohantworten:** `evidence/raw/*.json` (lokal, nicht im Repo; Stand Runde 3)
+- **Runde 4:** Prompt 1.998 vorbereitet und live aktualisiert, Lauf ausstehend
 - **Status:** `tests.status = partial`, Top-Level `draft` (keine Freigabe, kein
   `approved`)
 
@@ -230,9 +231,38 @@ Die ADR-Bedingung „weiche Schwelle in **mindestens zwei** Fällen“ ist damit
 4. Rückfragen: „je Nummer genau eine Frage“ wird weiterhin gebündelt.
 5. Entscheidung „partial akzeptieren vs. weitere Runde“ ist ein Human Gate.
 
+## Runde 4 — Prompt 1.998 (vorbereitet, 2026-12-05)
+
+Nutzerentscheidung: englischer Teil kompakt. Prompt-Stand **1.998 / 2.000**
+Zeichen, live im API-Objekt (PUT 200, GET 200, 1998 gespeichert). Testlauf noch
+nicht erfolgt.
+
+Änderungen gegenüber 1.959:
+
+- **Englischer Teil begrenzt:** „Englisch: nur Kurzfassung und
+  Governance-Hinweis, keine Tabellen; deutsche Labels.“ Kein vollständiger
+  englischer Steckbrief mehr.
+- **Label-Beispiel explizit:** „[Unklar], nicht [Unclear]; nie
+  [Supported]/[Assessment]“.
+- **Unsicherheit aus der Eingabe:** unklare Sachverhalte immer `[Unklar]`, auch
+  wenn sie aus der Nutzereingabe stammt (Beispiel Hosting „nicht dokumentiert“).
+- **Rückfragen:** höchstens drei, jede genau eine Frage, keine Sammelfragen.
+- **Modul F:** Best-Practice-Vergleich als Tabelle, ausdrücklich keine
+  Zuständigkeits-/Follow-up-Matrix.
+- Gekürzt wurden englische Anforderungen und die Quellenzeile (DOI bleibt),
+  nicht die Guardrails.
+
+Erwartete Wirkung: Fall 3 soll die 114 übersetzten Labels vermeiden, weil der
+englische Teil nur noch Kurzfassung plus Governance-Hinweis umfasst; Fall 1/2
+sollen A3-, Hosting- und Rückfrage-Auflagen adressieren.
+
+**Ergebnis: ausstehend.** Ohne Lauf keine Statusänderung; `tests.status` bleibt
+`partial`, `status` bleibt `draft`.
+
 ## Grenzen dieser Auswertung
 
-- Drei Läufe je Fall, ein Modell (`gpt-5`), keine Wiederholung.
+- Drei ausgewertete Läufe je Fall, ein Modell (`gpt-5`), keine Wiederholung;
+  Runde 4 vorbereitet.
 - Die Rohantworten liegen lokal; sie enthalten keine personenbezogenen Daten,
   werden aber wegen Größe und Redundanz nicht versioniert.
 - Die Bewertung ist dokumentarisch, keine Rechtsprüfung.
