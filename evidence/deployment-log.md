@@ -53,6 +53,9 @@ in der Academic-AI-Oberfläche nicht als freigegeben erscheint.
 | 2026-12-05 | Prompt nachgeschärft | — | lokal | 1900/2000 Zeichen | — | 1900 | ready | Zweiter Lauf ausstehend |
 | 2026-12-05 13:07 +01:00 | Prompt im API-Objekt aktualisiert | `PUT /api/v1/tailored-ai/d219a578-…` | execute (diese Session) | **200 OK**, `data.systemPrompt` 1900 Zeichen | — | 1900 | ready | Nur `systemPrompt` gesendet; `name` 19/61 unverändert |
 | 2026-12-05 13:07 +01:00 | Update verifiziert | `GET /api/v1/tailored-ai/d219a578-…` | execute (diese Session) | **200 OK**, gespeicherter Prompt 1900 Zeichen, 1 KB | — | 1900 | ready | Zeichenzahl identisch mit lokaler Datei |
+| 2026-12-05 (extern) | Testfälle 1-3 (Runde 2) | `POST /api/v1/llm/chat` | execute (extern) | 3 × HTTP 200; Fall 2 FAIL, Fall 3 TEILWEISE, Fall 1 PASS | `gpt-5` | 1900 | ready | `evidence/test-evidence.md` Runde 2 |
+| 2026-12-05 13:20 +01:00 | Prompt im API-Objekt aktualisiert (Runde 3) | `PUT /api/v1/tailored-ai/d219a578-…` | execute (diese Session) | **200 OK**, `data.systemPrompt` 1959 Zeichen | — | 1959 | ready | Nur `systemPrompt`; `name` 19/61 unverändert |
+| 2026-12-05 13:20 +01:00 | Update verifiziert | `GET /api/v1/tailored-ai/d219a578-…` | execute (diese Session) | **200 OK**, gespeicherter Prompt 1959 Zeichen, 1 KB | — | 1959 | ready | Zeichenzahl identisch mit lokaler Datei |
 
 ## Was ein Eintrag belegen muss
 
@@ -64,11 +67,11 @@ in der Academic-AI-Oberfläche nicht als freigegeben erscheint.
 
 ## Offene Punkte
 
-- Create-Call, Knowledge Base und der Testlauf liefen am 2026-12-05 extern
-  durch den Nutzer (Create 201, Tests 3 × 200). Aus dieser Session stammt nur
-  der Prompt-Update-Call (PUT, 200) samt Verifikation (GET, 200).
-- Der Erstlauf ist **failed** (`evidence/test-evidence.md`); der Prompt wurde
-  auf 1.900 Zeichen nachgeschärft und im API-Objekt aktualisiert. Der zweite
-  Testlauf steht aus.
+- Create-Call, Knowledge Base und die Testläufe liefen am 2026-12-05 extern
+  durch den Nutzer. Aus dieser Session stammen die beiden Prompt-Updates
+  (PUT 200) samt Verifikation (GET 200).
+- Runde 1 (1.817) und Runde 2 (1.900) sind **failed**
+  (`evidence/test-evidence.md`). Der Live-Prompt steht jetzt auf 1.959 Zeichen;
+  der dritte Testlauf steht aus.
 - Kein Eintrag darf als Freigabe gelesen werden. Das Log dokumentiert Technik,
   nicht Governance.

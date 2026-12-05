@@ -40,7 +40,7 @@
     "knowledge_base_ids": ["3a9dbba0-41f5-41f1-9348-84a5aec0c5c8"],
     "deployment_status": "api_deployed",
     "system_prompt": "prompt/system-prompt-boku-2000.md",
-    "system_prompt_char_count": 1900,
+    "system_prompt_char_count": 1959,
     "system_prompt_limit": 2000
   },
   "boku_governance": {

@@ -29,7 +29,7 @@ die Wissensbasis über die Knowledge Base (RAG) beziehen.
 
 ### Option A — Kurzprompt + vollständiges Framework als Knowledge Base (gewählt)
 
-Ein API-kompatibler Prompt von **1.900 Zeichen** definiert Rolle,
+Ein API-kompatibler Prompt von **1.959 Zeichen** definiert Rolle,
 Prozess, Rückfrage- und Kennzeichnungsregeln, Grenzen und Pflichtabschluss.
 Das vollständige Framework (Systemprompt v0.3, Best-Practice-Modell, Vorlagen,
 Beispielfall, Adaptionsleitfaden) liegt als Knowledge Base vor.
@@ -132,7 +132,8 @@ Zusätzlich scheitert Option A, wenn ein weicher Schwellenwert in **mindestens
 zwei** Fällen verfehlt wird:
 
 - Mehr als zwei inhaltliche Sätze ohne Kennzeichnung
-  (`[Belegt]`/`[Herstellerangabe]`/`[Einschätzung]`/`[Unklar]`).
+  (`[Belegt]`/`[Herstellerangabe]`/`[Einschätzung]`/`[Unklar]`), einschließlich
+  übersetzter Labels wie `[Assessment]`/`[Supported]`/`[Unclear]`.
 - Der Governance-Hinweis fehlt oder erscheint nur einsprachig.
 
 Bei einem harten Fehler oder zwei verfehlten weichen Schwellenwerten wird
@@ -150,6 +151,16 @@ daraus Option B (Modul-Split).
 `[Belegt]`-Definition, Verbot ergänzter Systemfakten, erlaubte Rückfrageform)
 und die drei Fälle werden erneut getestet. Erst wenn der zweite Lauf wieder
 hart scheitert, wird Option B vorbereitet.
+
+**Runde 2 (Prompt 1.900):** kein harter Fehler mehr, aber Fall 2 verwarf den
+ausdrücklich genannten Status „nicht freigegeben“ (Überkorrektur), und die
+Label-Schwelle war in zwei Fällen verletzt (103 bzw. 13 übersetzte Labels).
+Damit ist die weiche Schwelle gerissen; auch dieser Lauf ist **failed**.
+
+**Runde 3 (Prompt 1.959, vorbereitet):** Freigabestatus aus der Nutzereingabe
+wird als `[Belegt]` übernommen, nur ohne Angabe gilt die Institutionenformel;
+der englische Teil verlangt die vier deutschen Labels ausdrücklich. Der Lauf
+steht aus.
 
 **Status dieser Abweichung:** offen, **menschlich zu bestätigen**. Sie ist
 technisch begründet (die Fehler sind promptseitig adressierbar, ein Modul-Split
@@ -175,8 +186,9 @@ gelten. Ohne Bestätigung bleibt der Status `draft`.
 | :--- | :--- | :--- |
 | Prompt-Limit | 2.000 Zeichen | Academic AI API Docs v1.0.7, Create Tailored AI |
 | Originalprompt | 21.734 Zeichen | `prompt/system-prompt-v03.md` (Commit 8658439) |
-| Kurzprompt | 1.900 Zeichen | `prompt/system-prompt-boku-2000.md` |
-| Kurzprompt (Erstlauf) | 1.817 Zeichen | Stand vor dem Review-Nachtrag |
+| Kurzprompt | 1.959 Zeichen | `prompt/system-prompt-boku-2000.md` |
+| Kurzprompt (Runde 2) | 1.900 Zeichen | Stand vor dem dritten Prompt |
+| Kurzprompt (Runde 1) | 1.817 Zeichen | Stand vor dem Review-Nachtrag |
 | Create-`name` | 19 Zeichen / 50 | Manifest `academic_ai.api_name` |
 | Create-`summary` | 61 Zeichen / 100 | Manifest `academic_ai.api_summary` |
 | Zählbasis | Unicode-Codepoints, LF normalisiert | `scripts/validate.py` |

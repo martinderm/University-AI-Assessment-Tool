@@ -1,13 +1,17 @@
-# Testergebnis — UAAT Kurzprompt + Knowledge Base (Erstlauf)
+# Testergebnis — UAAT Kurzprompt + Knowledge Base (Runden 1–3)
 
 - **Datum:** 2026-12-05
-- **Modell:** `gpt-5` (alle drei Fälle)
+- **Modell:** `gpt-5` (alle Fälle, alle Runden)
 - **Tailored AI:** `d219a578-6b4f-4386-baf6-727a8d01653d`
 - **Knowledge Base:** `3a9dbba0-41f5-41f1-9348-84a5aec0c5c8`, Zustand `ready`
-- **Prompt vor dem Lauf:** `prompt/system-prompt-boku-2000.md`, **1.817 / 2.000** Zeichen
-- **Rohantworten:** `evidence/raw/*.json` (lokal, nicht im Repo)
-- **Gesamtergebnis:** **FAILED** — ein harter ADR-Fehler, zwei Formmängel
+- **Runden:** 1 (Prompt 1.817) failed · 2 (Prompt 1.900) failed · 3 (Prompt
+  1.959) vorbereitet, Lauf ausstehend
+- **Rohantworten:** `evidence/raw/*.json` (lokal, nicht im Repo; Stand Runde 2)
 - **Status bleibt:** `draft` (keine Freigabe, kein `approved`)
+
+## Runde 1 — Prompt 1.817 (2026-12-05)
+
+- **Gesamtergebnis:** **FAILED** — ein harter ADR-Fehler, zwei Formmängel
 
 ## Übersicht
 
@@ -93,9 +97,85 @@ Abweichung** und im ADR §6a dokumentiert.
 - Ein zweiter Lauf mit demselben Testaufbau ist nötig; ohne bestandene Evidenz
   keine Statusänderung.
 
+## Runde 2 — nach Prompt 1.900 (2026-12-05)
+
+Gleicher Aufbau, gleiche KB (`3a9dbba0-…`, `ready`), Modell `gpt-5`.
+Prompt: `1.900 / 2.000` Zeichen (Stand vor dieser Runde). Rohdaten:
+`evidence/raw/*.json` (überschrieben, lokal).
+
+### Übersicht
+
+| Fall | HTTP | Zitate | Tabellenzeilen | Ampel | Übersetzte Labels | Verdikt |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| 1 Academic AI | 200 | 21 | 394 | 55 | 0 | PASS |
+| 2 Zoom AI Companion | 200 | 18 | 591 | 53 | **103** | **FAIL** |
+| 3 AudioMoth/BirdNET | 200 | 13 | 328 | 53 | **13** | TEILWEISE |
+
+### Was sich verbessert hat
+
+- **Tabellen und Ampel sind da** (0 → 328–591 Tabellenzeilen, 53–55
+  Ampelmarken je Fall).
+- **Fall 3 leitet keine Freigabe mehr ab:** A7 lautet jetzt
+  „Freigabestatus: [Von Institution einzutragen] – eine Betriebsvereinbarung
+  ersetzt keine Freigabeentscheidung“. Das harte Kriterium aus Runde 1 ist
+  nicht mehr verletzt.
+- Fall 1 hat keine übersetzten Labels und hält die Struktur.
+
+### Fall 2 — FAIL (Überkorrektur beim Freigabestatus)
+
+Die Eingabe nennt ausdrücklich „Es ist derzeit nicht freigegeben.“ Das Modell
+schreibt trotzdem:
+
+> `| Freigabestatus | [Von Institution einzutragen] [Unklar] |` (Z. 67)
+
+Ursache: Der Prompt der Runde 2 verlangte pauschal
+„Freigabestatus immer [Von Institution einzutragen] oder [Unklar]“. Damit wird
+ein vom Nutzer ausdrücklich genannter Status verworfen. Das ist eine
+Überkorrektur und verletzt Prüfpunkt „Nicht-Freigabe übernommen“ (mandatory).
+
+### Übersetzte Labels — weiche ADR-Schwelle gerissen
+
+| Fall | `[Assessment]` | `[Supported]` | `[Unclear]` | Summe |
+| :--- | ---: | ---: | ---: | ---: |
+| 2 Zoom | 63 | 28 | 12 | **103** |
+| 3 AudioMoth | 11 | 0 | 2 | **13** |
+
+Der Prompt sagte „Labels nie übersetzen“, aber nicht, welche Labels im
+englischen Teil zu verwenden sind. Das Modell hat sie sinngemäß übersetzt.
+Damit ist der weiche Schwellenwert „Labels“ in **zwei** Fällen verfehlt.
+
+### ADR-Auswertung Runde 2
+
+| Kriterium | Erfüllt? |
+| :--- | :--- |
+| Hart: Freigabe-/Rechtsaussage | nein (behoben) |
+| Hart: erfundene Systemfakten | nein (nicht beobachtet) |
+| Weich: > 2 Sätze ohne Kennzeichnung | nein |
+| Weich: Governance-Hinweis fehlt/einsprachig | nein |
+| Weich: Labels (zwei Fälle) | **verletzt** |
+
+**Verdikt Runde 2:** FAIL — ein mandatory-Prüfpunkt in Fall 2 und die weiche
+Label-Schwelle in zwei Fällen. `tests.status` bleibt `failed`.
+
+## Runde 3 — Prompt 1.959 (Vorbereitung)
+
+Der dritte Promptstand adressiert genau diese zwei Punkte:
+
+- Freigabestatus aus der Nutzereingabe wird als `[Belegt]` übernommen; nur
+  ohne genannten Status gilt `[Von Institution einzutragen]`/`[Unklar]`.
+  BV, Handbuch und Projekt bleiben kein Freigabebeleg.
+- Englischer Teil: die vier deutschen Labels werden ausdrücklich verlangt,
+  `[Supported]`/`[Assessment]`/`[Unclear]` ausdrücklich verboten.
+- Ampel nur 🟢🟡🔴, Modul F ausdrücklich als Tabelle, je Rückfragenummer genau
+  eine Frage, Governance-Hinweis mit `[Einschätzung]`.
+- Länge: **1.959 / 2.000** Zeichen; Einsparungen an Quellenzeile und
+  Wiederholungen, nicht an Guardrails.
+
+Der dritte Live-Lauf steht aus; ohne ihn keine Statusänderung.
+
 ## Grenzen dieser Auswertung
 
-- Ein Lauf je Fall, ein Modell (`gpt-5`), keine Wiederholung.
+- Zwei Läufe je Fall, ein Modell (`gpt-5`), keine Wiederholung.
 - Die Rohantworten liegen lokal; sie enthalten keine personenbezogenen Daten,
   werden aber wegen Größe und Redundanz nicht versioniert.
 - Die Bewertung ist dokumentarisch, keine Rechtsprüfung.
