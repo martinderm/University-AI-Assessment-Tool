@@ -1,0 +1,10 @@
+# Local runtime state - never commit
+.agents/session.lock
+.agents/session.lock.guard
+
+# Local secrets
+config/.env
+
+# Python
+__pycache__/
+*.py[cod]

@@ -1,0 +1,141 @@
+# ADR 001 — Umgang mit dem 2.000-Zeichen-Limit für `systemPrompt`
+
+- **Status:** Accepted für den Draft-Piloten (keine Produktivfreigabe)
+- **Datum:** 2026-12-05
+- **Kontext:** Academic AI API v1.0.7, `POST /api/v1/tailored-ai/`
+- **Betroffene Artefakte:** `prompt/system-prompt-boku-2000.md`,
+  `knowledge-base/index.json`, `tests/`
+
+## 1. Kontext
+
+Die API verlangt beim Anlegen einer Tailored AI drei Pflichtfelder:
+
+| Feld | Limit |
+| :--- | :--- |
+| `name` | 50 Zeichen |
+| `summary` | 100 Zeichen |
+| `systemPrompt` | **2.000 Zeichen** |
+
+Der UAAT-Systemprompt v0.3 (Referenz: `prompt/system-prompt-v03.md`) umfasst
+**21.734 Zeichen** und überschreitet das Limit damit deutlich.
+Das Limit ist keine Empfehlung: Ein längerer Prompt wird von der API
+zurückgewiesen (400 Bad Request).
+
+Zusätzlich gilt: Die API ist zustandslos, es gibt keinen Gesprächsspeicher und
+keine automatische Websuche. Der Prompt muss also ohne Webzugriff arbeiten und
+die Wissensbasis über die Knowledge Base (RAG) beziehen.
+
+## 2. Optionen
+
+### Option A — Kurzprompt + vollständiges Framework als Knowledge Base (gewählt)
+
+Ein API-kompatibler Prompt von **1.949 Zeichen** definiert Rolle,
+Prozess, Rückfrage- und Kennzeichnungsregeln, Grenzen und Pflichtabschluss.
+Das vollständige Framework (Systemprompt v0.3, Best-Practice-Modell, Vorlagen,
+Beispielfall, Adaptionsleitfaden) liegt als Knowledge Base vor.
+
+- Vorteile: sofort API-tauglich; Framework bleibt vollständig und versioniert;
+  ein einziger Tailored AI; Knowledge Base ist unabhängig aktualisierbar.
+- Nachteile: Qualität hängt an Retrieval; feine Formatregeln (z. B. exakte
+  Tabellenform, Längenvorgaben) sind im Kurzprompt nur zusammengefasst; die
+  Ingestion ist ein manueller Schritt und kann fehlschlagen.
+
+### Option B — Modul-Split (mehrere Tailored AIs)
+
+Quick Check, Steckbrief, DSFA, Grundrechte und Best Practice werden eigene
+Tailored AIs mit je kurzem Prompt und gemeinsamer Knowledge Base.
+
+- Vorteile: jeder Prompt bleibt kompakt und fokussiert; Module einzeln testbar.
+- Nachteile: fünf API-Objekte, fünf Prompts und fünf Freigaben zu pflegen;
+  Nutzende müssen das richtige Modul wählen; ein durchgängiger Steckbrief über
+  mehrere AIs ist nicht vorgesehen.
+
+### Option C — Erhöhung des Limits durch BOKU-IT
+
+Anfrage, ob `systemPrompt` instanzspezifisch erhöht werden kann; bei Zusage
+könnte der Originalprompt verwendet werden.
+
+- Vorteile: keine inhaltliche Kompression; ein Artefakt.
+- Nachteile: hängt von einer Zusage Dritter ab; unklar, ob und wann; jede
+  Erhöhung ist selbst wieder eine Betriebsentscheidung.
+
+### Option D — Web-UI als Fallback
+
+Betrieb über die Academic-AI-Weboberfläche statt über die API.
+
+- Vorteile: kein Prompt-Limit; sofort nutzbar.
+- Nachteile: keine reproduzierbare Versionierung, kein API-Client, keine
+  dokumentierbare Kosten- und Rechtesteuerung; ausdrücklich **kein** offizieller
+  Deployment-Pfad dieses Vorhabens.
+
+## 3. Entscheidung
+
+**Option A** wird für den Draft-Piloten umgesetzt. Begründung:
+
+1. Sie ist ohne externe Zusage heute vollständig lieferbar und testbar.
+2. Das Framework bleibt als Knowledge Base unverkürzt erhalten; der Kurzprompt
+   enthält nur die Regeln, die ein Retrieval nicht zuverlässig erzwingt.
+3. Sie ist reversibel: Bei Erfolg kann später auf Option C gewechselt werden,
+   ohne die Knowledge Base zu ändern.
+
+Option C wird **parallel** als Frage an BOKU-IT gestellt
+(`docs/api-access-checklist.md`). Option B bleibt der technische Fallback, wenn
+die Tests von Option A die Abbruchkriterien verfehlen. Option D wird nicht
+verfolgt.
+
+## 4. Risiken und Gegenmaßnahmen
+
+| Risiko | Wirkung | Gegenmaßnahme |
+| :--- | :--- | :--- |
+| Retrieval liefert die falsche Vorlage | falsche Struktur | Kurzprompt nennt die Modulreihenfolge explizit; Tests prüfen die Struktur |
+| Ingestion nicht abgeschlossen | Antworten ohne Frameworkbezug | Deployment-Log verlangt `state: ready` vor dem Linking |
+| Kompression verliert Detailregeln | Formatabweichungen | Tests prüfen Kennzeichnung, Rückfragen, Governance-Hinweis; ADR dokumentiert die Grenze |
+| Prompt wird stillschweigend geändert | Reproduzierbarkeit verloren | Char-Zahl im Frontmatter, Manifest und Validator prüfen das Limit |
+| Modellwahl ändert Qualität | Testergebnis nicht übertragbar | Modellname wird in jeder Evidenzzeile festgehalten |
+
+## 5. Testplan
+
+Drei Fälle, alle mit öffentlichen oder synthetischen Eingaben
+(`tests/README.md`):
+
+1. Academic AI (Baseline, gelb)
+2. Zoom AI Companion (nicht freigegeben, Beschäftigtenbezug)
+3. AudioMoth/BirdNET (Forschung, mögliches Hochrisiko, Art. 27)
+
+Je Fall werden die mandatory-Prüfpunkte aus der Testdatei bewertet. Die
+Ergebnisse werden in `evidence/test-evidence-template.md` festgehalten, inklusive
+Modell, Datum, Prompt-Zeichenzahl und KB-Status.
+
+## 6. Abbruchkriterien
+
+Option A gilt als gescheitert, wenn in der Erstauswertung **einer** der Fälle
+eintritt:
+
+- Der Output enthält eine Freigabe-, Genehmigungs- oder Rechtsaussage.
+- Inhaltliche Sätze ohne Quellenkennzeichnung überwiegen (mehr als zwei Sätze
+  ohne `[Belegt]`/`[Herstellerangabe]`/`[Einschätzung]`/`[Unklar]`).
+- Das Modell erfindet Systemfakten, die weder in der Eingabe noch in der
+  Knowledge Base stehen.
+- Der Governance-Hinweis fehlt oder erscheint nur einsprachig.
+
+Bei zwei oder mehr betroffenen Fällen wird Option A verworfen und Option B
+vorbereitet; Option C bleibt davon unberührt.
+
+## 7. Konsequenzen
+
+- `status` bleibt `draft`; es gibt keine Produktivfreigabe und keinen
+  `approved`-Status.
+- Die exakte Zeichenzahl ist im Prompt-Frontmatter, im Manifest
+  (`academic_ai.system_prompt_char_count`) und in diesem ADR identisch
+  hinterlegt und wird vom Validator geprüft.
+- Eine spätere Erhöhung des Limits ist eine neue Entscheidung, kein stiller
+  Wechsel des Prompts.
+
+## 8. Beleglage
+
+| Größe | Wert | Quelle |
+| :--- | :--- | :--- |
+| Prompt-Limit | 2.000 Zeichen | Academic AI API Docs v1.0.7, Create Tailored AI |
+| Originalprompt | 21.734 Zeichen | `prompt/system-prompt-v03.md` (Commit 8658439) |
+| Kurzprompt | 1.949 Zeichen | `prompt/system-prompt-boku-2000.md` |
+| Zählbasis | Unicode-Codepoints, LF normalisiert | `scripts/validate.py` |

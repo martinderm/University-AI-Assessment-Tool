@@ -1,0 +1,57 @@
+# Deployment-Log — UAAT BOKU Tailored AI
+
+**Zweck:** Nachvollziehbarer Nachweis jedes Deployment-Schritts gegen die
+Academic AI API. Dieses Log ist eine **Vorlage**; es enthält keine echten
+API-Aufrufe und keine Zugangsdaten.
+
+## Regeln
+
+- Keine Secrets, keine Client-IDs, keine vollständigen Response-Bodies mit
+  personenbezogenen Daten. Nur Statuscodes, IDs (gekürzt), Zustände und
+  Artefakt-Hashes.
+- Jeder `--execute`-Lauf braucht eine vorherige Zeile mit Modus `dry-run` und
+  eine Freigabe durch die fachliche Eigentümerschaft.
+- Vor dem Linking muss die Knowledge Base `state: ready` erreichen.
+- Ein fehlgeschlagener Schritt wird nicht überschrieben, sondern als neue Zeile
+  ergänzt.
+
+## Umgebung
+
+| Feld | Wert |
+| :--- | :--- |
+| Basis-URL | `https://ca-backend-bokai-prod.blackplant-d483a803.swedencentral.azurecontainerapps.io` |
+| Quelle der Basis-URL | `D:\Programs\AcademicAI-Proxy\.env` (`ACADEMICAI_BASE_URL`), vom Nutzer bestätigt; offizielle Bestätigung durch BOKU-IT offen |
+| API-Version | `/api/v1` (Docs v1.0.7) |
+| Credentials | ausschließlich `ACADEMIC_AI_CLIENT_ID` / `ACADEMIC_AI_CLIENT_SECRET` aus der Umgebung; nie im Repo |
+| Berichtigungen | `USE_API_TAILORED_AI` (Tailored AI + Knowledge Base), `USE_API_LLM` (Chat), `ACCESS_API_MONITOR_CREDIT` (Kosten) — Bestätigung offen |
+
+## Log
+
+| Datum | Schritt | Endpoint / Ziel | Modus | Ergebnis | Modell | Prompt-Chars | KB-State | Notiz |
+| :--- | :--- | :--- | :--- | :--- | :--- | ---: | :--- | :--- |
+| 2026-12-05 | Repo-Setup, Overlay, lokale Validierung | — | lokal | ok | — | 1949 | — | Kein API-Kontakt |
+|  | `list-models` | `GET /api/v1/llm/models` | dry-run |  |  |  |  |  |
+|  | `list-tailored-ais` | `GET /api/v1/tailored-ai/` | dry-run |  |  |  |  |  |
+|  | Knowledge Base anlegen | `POST /api/v1/knowledge-base/` | dry-run |  |  |  |  |  |
+|  | KB-Dateien hochladen (6) | `POST /api/v1/knowledge-base/{id}/files` | dry-run |  |  |  |  |  |
+|  | Ingestion starten | `POST /api/v1/knowledge-base/{id}/ingest` | dry-run |  |  |  |  |  |
+|  | Ingestion prüfen | `GET /api/v1/knowledge-base/{id}/status` | dry-run |  |  |  |  |  |
+|  | Tailored AI anlegen | `POST /api/v1/tailored-ai/` | dry-run |  |  |  |  |  |
+|  | KB verknüpfen | `POST /api/v1/tailored-ai/{id}/knowledge-base` | dry-run |  |  |  |  |  |
+|  | Chat-Smoke-Test | `POST /api/v1/llm/chat` | dry-run |  |  |  |  |  |
+|  | Testfälle 1-3 | `POST /api/v1/llm/chat` | dry-run |  |  |  |  |  |
+
+## Was ein Eintrag belegen muss
+
+1. Der Modus ist eindeutig (`dry-run` ohne Netzwerk, `execute` mit Netzwerk).
+2. Der Endpoint ist vollständig und gehört zu `/api/v1`.
+3. Bei `execute`: HTTP-Status und Kurzform der Antwort (ID gekürzt).
+4. Bei KB-Schritten: der Zustand vor und nach dem Schritt.
+5. Bei Chat-Schritten: Modellname, Prompt-Zeichenzahl und ob Zitate zurückkamen.
+
+## Offene Punkte
+
+- Kein `execute`-Lauf, solange Basis-URL, Client und Berechtigungen nicht von
+  BOKU-IT bestätigt sind (`docs/api-access-checklist.md`).
+- Kein Eintrag darf als Freigabe gelesen werden. Das Log dokumentiert Technik,
+  nicht Governance.

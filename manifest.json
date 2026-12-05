@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "slug": "university-ai-assessment-tool",
+  "name": "University AI Assessment Tool (UAAT) - BOKU Tailored AI",
+  "version": "0.3",
+  "status": "draft",
+  "owner": {
+    "technical": "martinderm (Fork-Pflege, lokale Ablage dev/TailoredAI)",
+    "fachlich": "TBD - BOKU-IT, LLL und Datenschutz; fachliche Eigentuemerschaft ist offen",
+    "organisationseinheit": "TBD"
+  },
+  "source": {
+    "upstream_repo": "https://github.com/pholubar/University-AI-Assessment-Tool",
+    "fork_repo": "https://github.com/martinderm/University-AI-Assessment-Tool",
+    "commit": "865843970d4ceb2bd567edc63272abb8d8565711",
+    "content_version": "0.3 (Mai 2026)",
+    "doi": "10.5281/zenodo.20258614",
+    "author": "Peter Holubar, BOKU University Vienna",
+    "license": {
+      "prompt": "MIT",
+      "documentation": "CC BY 4.0"
+    }
+  },
+  "academic_ai": {
+    "base_url": "https://ca-backend-bokai-prod.blackplant-d483a803.swedencentral.azurecontainerapps.io",
+    "base_url_source": "D:\\Programs\\AcademicAI-Proxy\\.env, Variable ACADEMICAI_BASE_URL; vom Nutzer am 2026-12-05 bestaetigt. Offizielle Bestaetigung als API-Basis-URL durch BOKU-IT steht aus.",
+    "tailored_ai_id": null,
+    "api_client_id": null,
+    "model": null,
+    "knowledge_base_ids": [],
+    "deployment_status": "not_deployed",
+    "system_prompt": "prompt/system-prompt-boku-2000.md",
+    "system_prompt_char_count": 1949,
+    "system_prompt_limit": 2000
+  },
+  "boku_governance": {
+    "ki_steckbrief": "offen",
+    "nutzungsrichtlinie": "offen",
+    "dsfa": "offen - Pflichtpruefung ausstehend",
+    "dpo_review": "offen",
+    "br_review": "offen",
+    "hinweis": "Das UAAT ist ein Diskussionsentwurf. Es ersetzt keine DSFA, keine Rechtspruefung und keine institutionelle Entscheidung."
+  },
+  "data_classification": "public",
+  "tests": {
+    "directory": "tests/",
+    "cases": [
+      "tests/academic-ai.md",
+      "tests/zoom-ai-companion.md",
+      "tests/audiomoth-birdnet.md"
+    ],
+    "status": "not_run",
+    "data_policy": "Nur oeffentliche oder synthetische Eingaben; keine personenbezogenen, vertraulichen oder pruefungsrelevanten Daten."
+  },
+  "evidence": [
+    "evidence/adr-2000-char-limit.md",
+    "evidence/deployment-log.md",
+    "evidence/gap-analysis-bv.md",
+    "evidence/test-evidence-template.md"
+  ],
+  "approved_at": null,
+  "approved_by": null,
+  "updated_at": "2026-12-05"
+}
