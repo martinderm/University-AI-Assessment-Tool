@@ -157,10 +157,19 @@ ausdrücklich genannten Status „nicht freigegeben“ (Überkorrektur), und die
 Label-Schwelle war in zwei Fällen verletzt (103 bzw. 13 übersetzte Labels).
 Damit ist die weiche Schwelle gerissen; auch dieser Lauf ist **failed**.
 
-**Runde 3 (Prompt 1.959, vorbereitet):** Freigabestatus aus der Nutzereingabe
-wird als `[Belegt]` übernommen, nur ohne Angabe gilt die Institutionenformel;
-der englische Teil verlangt die vier deutschen Labels ausdrücklich. Der Lauf
-steht aus.
+**Runde 3 (Prompt 1.959):** Ergebnis `partial`. Fall 1 und 2 **PASS WITH
+CHANGES** (A3-Label, gebündelte Rückfragen, Modul F als Matrix; Hosting/
+Subprozessoren als `[Belegt]` statt `[Unklar]`). Fall 3 **FAIL** allein wegen
+übersetzter Labels im englischen Teil (114: `[Assessment]` 72 + `[Unclear]`
+42). Kein hartes Kriterium gerissen.
+
+Damit ist die weiche Label-Schwelle in **einem** Fall verfehlt. Die
+ADR-Bedingung „mindestens zwei Fälle“ ist **nicht erfüllt**; Option A ist
+ADR-formal **nicht gescheitert**. `tests.status = partial`, Top-Level `draft`.
+
+**Offenes Human Gate:** Ob `partial` akzeptiert wird oder eine weitere Runde
+(gezielt Fall 3 Labels) folgt, ist eine menschliche Entscheidung und keine
+automatische Folge dieses ADR.
 
 **Status dieser Abweichung:** offen, **menschlich zu bestätigen**. Sie ist
 technisch begründet (die Fehler sind promptseitig adressierbar, ein Modul-Split

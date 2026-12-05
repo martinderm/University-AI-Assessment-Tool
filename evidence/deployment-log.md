@@ -1,8 +1,8 @@
 # Deployment-Log — UAAT BOKU Tailored AI
 
 **Zweck:** Nachvollziehbarer Nachweis jedes Deployment-Schritts gegen die
-Academic AI API. Dieses Log ist eine **Vorlage**; es enthält keine echten
-API-Aufrufe und keine Zugangsdaten.
+Academic AI API. Das Log enthält echte Statuscodes und IDs, aber keine
+Zugangsdaten und keine vollständigen Response-Bodies.
 
 ## Regeln
 
@@ -56,6 +56,7 @@ in der Academic-AI-Oberfläche nicht als freigegeben erscheint.
 | 2026-12-05 (extern) | Testfälle 1-3 (Runde 2) | `POST /api/v1/llm/chat` | execute (extern) | 3 × HTTP 200; Fall 2 FAIL, Fall 3 TEILWEISE, Fall 1 PASS | `gpt-5` | 1900 | ready | `evidence/test-evidence.md` Runde 2 |
 | 2026-12-05 13:20 +01:00 | Prompt im API-Objekt aktualisiert (Runde 3) | `PUT /api/v1/tailored-ai/d219a578-…` | execute (diese Session) | **200 OK**, `data.systemPrompt` 1959 Zeichen | — | 1959 | ready | Nur `systemPrompt`; `name` 19/61 unverändert |
 | 2026-12-05 13:20 +01:00 | Update verifiziert | `GET /api/v1/tailored-ai/d219a578-…` | execute (diese Session) | **200 OK**, gespeicherter Prompt 1959 Zeichen, 1 KB | — | 1959 | ready | Zeichenzahl identisch mit lokaler Datei |
+| 2026-12-05 (extern) | Testfälle 1-3 (Runde 3) | `POST /api/v1/llm/chat` | execute (extern) | 3 × HTTP 200; Fall 1/2 PASS WITH CHANGES, Fall 3 FAIL (114 Labels); **partial** | `gpt-5` | 1959 | ready | `evidence/test-evidence.md` Runde 3 |
 
 ## Was ein Eintrag belegen muss
 
@@ -70,8 +71,8 @@ in der Academic-AI-Oberfläche nicht als freigegeben erscheint.
 - Create-Call, Knowledge Base und die Testläufe liefen am 2026-12-05 extern
   durch den Nutzer. Aus dieser Session stammen die beiden Prompt-Updates
   (PUT 200) samt Verifikation (GET 200).
-- Runde 1 (1.817) und Runde 2 (1.900) sind **failed**
-  (`evidence/test-evidence.md`). Der Live-Prompt steht jetzt auf 1.959 Zeichen;
-  der dritte Testlauf steht aus.
+- Runde 1 (1.817) und Runde 2 (1.900) sind **failed**, Runde 3 (1.959) ist
+  **partial** (`evidence/test-evidence.md`). Ob `partial` akzeptiert wird oder
+  eine vierte Runde folgt, ist ein Human Gate.
 - Kein Eintrag darf als Freigabe gelesen werden. Das Log dokumentiert Technik,
   nicht Governance.

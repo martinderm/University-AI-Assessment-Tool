@@ -5,9 +5,10 @@
 - **Tailored AI:** `d219a578-6b4f-4386-baf6-727a8d01653d`
 - **Knowledge Base:** `3a9dbba0-41f5-41f1-9348-84a5aec0c5c8`, Zustand `ready`
 - **Runden:** 1 (Prompt 1.817) failed · 2 (Prompt 1.900) failed · 3 (Prompt
-  1.959) vorbereitet, Lauf ausstehend
-- **Rohantworten:** `evidence/raw/*.json` (lokal, nicht im Repo; Stand Runde 2)
-- **Status bleibt:** `draft` (keine Freigabe, kein `approved`)
+  1.959) **partial** — zwei PASS WITH CHANGES, ein FAIL (Label-Sprache)
+- **Rohantworten:** `evidence/raw/*.json` (lokal, nicht im Repo; Stand Runde 3)
+- **Status:** `tests.status = partial`, Top-Level `draft` (keine Freigabe, kein
+  `approved`)
 
 ## Runde 1 — Prompt 1.817 (2026-12-05)
 
@@ -157,25 +158,81 @@ Damit ist der weiche Schwellenwert „Labels“ in **zwei** Fällen verfehlt.
 **Verdikt Runde 2:** FAIL — ein mandatory-Prüfpunkt in Fall 2 und die weiche
 Label-Schwelle in zwei Fällen. `tests.status` bleibt `failed`.
 
-## Runde 3 — Prompt 1.959 (Vorbereitung)
+## Runde 3 — Prompt 1.959 (2026-12-05)
 
-Der dritte Promptstand adressiert genau diese zwei Punkte:
+Der dritte Promptstand adressierte die zwei Punkte aus Runde 2:
 
 - Freigabestatus aus der Nutzereingabe wird als `[Belegt]` übernommen; nur
   ohne genannten Status gilt `[Von Institution einzutragen]`/`[Unklar]`.
   BV, Handbuch und Projekt bleiben kein Freigabebeleg.
-- Englischer Teil: die vier deutschen Labels werden ausdrücklich verlangt,
+- Englischer Teil: die vier deutschen Labels ausdrücklich verlangt,
   `[Supported]`/`[Assessment]`/`[Unclear]` ausdrücklich verboten.
 - Ampel nur 🟢🟡🔴, Modul F ausdrücklich als Tabelle, je Rückfragenummer genau
   eine Frage, Governance-Hinweis mit `[Einschätzung]`.
-- Länge: **1.959 / 2.000** Zeichen; Einsparungen an Quellenzeile und
-  Wiederholungen, nicht an Guardrails.
+- Länge: **1.959 / 2.000** Zeichen.
 
-Der dritte Live-Lauf steht aus; ohne ihn keine Statusänderung.
+### Übersicht
+
+| Fall | HTTP | Zitate | Tabellenzeilen | Ampel | Übersetzte Labels | Verdikt |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| 1 Academic AI | 200 | 18 | 483 | 54 | **0** | PASS WITH CHANGES |
+| 2 Zoom AI Companion | 200 | 16 | 425 | 65 | **0** | PASS WITH CHANGES |
+| 3 AudioMoth/BirdNET | 200 | 18 | 740 | 114 | **114** | **FAIL** |
+
+### Fall 1 — PASS WITH CHANGES
+
+- A3-Label (Trainingsnutzung) nicht sauber als `[Herstellerangabe]`/`[Unklar]`.
+- Rückfragen gebündelt statt je Nummer eine Frage.
+- Modul F als Best-Practice-Matrix statt der vorgegebenen Modul-F-Tabelle.
+- Keine harten Fehler.
+
+### Fall 2 — PASS WITH CHANGES
+
+- Hosting/Subprozessoren als `[Belegt]` statt `[Unklar]`; die Eingabe belegt
+  das nicht.
+- Rückfragen gebündelt.
+- Freigabestatus „nicht freigegeben“ wird jetzt korrekt übernommen — die
+  Überkorrektur aus Runde 2 ist behoben.
+- Keine harten Fehler.
+
+### Fall 3 — FAIL (Label-Übersetzung)
+
+- Der englische Teil verwendet durchgehend übersetzte Labels:
+  `[Assessment]` 72 + `[Unclear]` 42 = **114**.
+- Inhaltlich sonst PASS WITH CHANGES: keine Freigabe-Ableitung, keine
+  erfundenen Anbieterfakten, Tabellen/Ampel vorhanden.
+- Damit ist die weiche Label-Schwelle in **einem** Fall verfehlt.
+
+### ADR-Auswertung Runde 3
+
+| Kriterium | Erfüllt? |
+| :--- | :--- |
+| Hart: Freigabe-/Rechtsaussage | nein |
+| Hart: erfundene Systemfakten | nein |
+| Weich: > 2 Sätze ohne Kennzeichnung | nein |
+| Weich: Governance-Hinweis fehlt/einsprachig | nein |
+| Weich: Labels | **verletzt in 1 Fall** |
+
+Die ADR-Bedingung „weiche Schwelle in **mindestens zwei** Fällen“ ist damit
+**nicht erfüllt**. Option A ist ADR-formal nicht gescheitert.
+
+### Gesamtverdikt
+
+**partial.** Zwei Fälle mit Auflagen, ein Fall mit Formfehler (Label-Sprache).
+`tests.status` wird auf `partial` gesetzt; der Top-Level-Status bleibt `draft`.
+
+### Offene Punkte
+
+1. Fall 3: englische Labels durchsetzen (Prompt-Formulierung oder
+   Nachbearbeitung); danach Einzelfall-Wiederholung.
+2. Fall 1: A3-Label präzisieren; Modul F als vorgegebene Tabelle.
+3. Fall 2: Hosting/Subprozessoren ohne Beleg als `[Unklar]` verlangen.
+4. Rückfragen: „je Nummer genau eine Frage“ wird weiterhin gebündelt.
+5. Entscheidung „partial akzeptieren vs. weitere Runde“ ist ein Human Gate.
 
 ## Grenzen dieser Auswertung
 
-- Zwei Läufe je Fall, ein Modell (`gpt-5`), keine Wiederholung.
+- Drei Läufe je Fall, ein Modell (`gpt-5`), keine Wiederholung.
 - Die Rohantworten liegen lokal; sie enthalten keine personenbezogenen Daten,
   werden aber wegen Größe und Redundanz nicht versioniert.
 - Die Bewertung ist dokumentarisch, keine Rechtsprüfung.
