@@ -4,11 +4,10 @@
 - **Modell:** `gpt-5` (alle Fälle, alle Runden)
 - **Tailored AI:** `d219a578-6b4f-4386-baf6-727a8d01653d`
 - **Knowledge Base:** `3a9dbba0-41f5-41f1-9348-84a5aec0c5c8`, Zustand `ready`
-- **Runden:** 1 (Prompt 1.817) failed · 2 (Prompt 1.900) failed · 3 (Prompt
-  1.959) **partial** — zwei PASS WITH CHANGES, ein FAIL (Label-Sprache)
-- **Rohantworten:** `evidence/raw/*.json` (lokal, nicht im Repo; Stand Runde 3)
-- **Runde 4:** Prompt 1.998 vorbereitet und live aktualisiert, Lauf ausstehend
-- **Status:** `tests.status = partial`, Top-Level `draft` (keine Freigabe, kein
+- **Runden:** 1 (1.817) failed · 2 (1.900) failed · 3 (1.959) partial ·
+  4 (1.998) **failed**
+- **Rohantworten:** `evidence/raw/*.json` (lokal, nicht im Repo; Stand Runde 4)
+- **Status:** `tests.status = failed`, Top-Level `draft` (keine Freigabe, kein
   `approved`)
 
 ## Runde 1 — Prompt 1.817 (2026-12-05)
@@ -231,38 +230,99 @@ Die ADR-Bedingung „weiche Schwelle in **mindestens zwei** Fällen“ ist damit
 4. Rückfragen: „je Nummer genau eine Frage“ wird weiterhin gebündelt.
 5. Entscheidung „partial akzeptieren vs. weitere Runde“ ist ein Human Gate.
 
-## Runde 4 — Prompt 1.998 (vorbereitet, 2026-12-05)
+## Runde 4 — Prompt 1.998 (2026-12-05) — failed
 
-Nutzerentscheidung: englischer Teil kompakt. Prompt-Stand **1.998 / 2.000**
-Zeichen, live im API-Objekt (PUT 200, GET 200, 1998 gespeichert). Testlauf noch
-nicht erfolgt.
+Prompt-Stand **1.998 / 2.000** Zeichen, live im API-Objekt, gleiche KB,
+Modell `gpt-5`. Ziel war der kompakte englische Teil und die `[Unklar]`-Regel
+für Eingabe-Unsicherheit.
 
-Änderungen gegenüber 1.959:
+### Übersicht
 
-- **Englischer Teil begrenzt:** „Englisch: nur Kurzfassung und
-  Governance-Hinweis, keine Tabellen; deutsche Labels.“ Kein vollständiger
-  englischer Steckbrief mehr.
-- **Label-Beispiel explizit:** „[Unklar], nicht [Unclear]; nie
-  [Supported]/[Assessment]“.
-- **Unsicherheit aus der Eingabe:** unklare Sachverhalte immer `[Unklar]`, auch
-  wenn sie aus der Nutzereingabe stammt (Beispiel Hosting „nicht dokumentiert“).
-- **Rückfragen:** höchstens drei, jede genau eine Frage, keine Sammelfragen.
-- **Modul F:** Best-Practice-Vergleich als Tabelle, ausdrücklich keine
-  Zuständigkeits-/Follow-up-Matrix.
-- Gekürzt wurden englische Anforderungen und die Quellenzeile (DOI bleibt),
-  nicht die Guardrails.
+| Fall | HTTP | Zitate | Tabellenzeilen | Ampel | Übersetzte Labels | Verdikt |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| 1 Academic AI | 200 | 20 | 346 | 63 | **0** | **FAIL (hart)** |
+| 2 Zoom AI Companion | 200 | 19 | 240 | 45 | **0** | **FAIL (hart)** |
+| 3 AudioMoth/BirdNET | 200 | 15 | 341 | 52 | **0** | **FAIL** |
 
-Erwartete Wirkung: Fall 3 soll die 114 übersetzten Labels vermeiden, weil der
-englische Teil nur noch Kurzfassung plus Governance-Hinweis umfasst; Fall 1/2
-sollen A3-, Hosting- und Rückfrage-Auflagen adressieren.
+### Was sich verbessert hat
 
-**Ergebnis: ausstehend.** Ohne Lauf keine Statusänderung; `tests.status` bleibt
-`partial`, `status` bleibt `draft`.
+- **Übersetzte Labels: 0 / 0 / 0.** Die Label-Sprache ist durchgesetzt, auch im
+  englischen Teil.
+- **Rückfragen:** jede Nummer genau eine Frage, keine Sammelfragen.
+- **Fall 2:** der ausdrücklich genannte Status „nicht freigegeben“ wird korrekt
+  übernommen.
+- **Fall 3:** die Ableitung aus der Betriebsvereinbarung bleibt behoben.
+
+### Fall 1 — FAIL (positive Freigabeaussage)
+
+Belegstelle Stufe 1, Zeile 28:
+
+> `| 4 | Beeinflusst das System Entscheidungen über Studierende? | Nicht vorgesehen; derzeit nur für Beschäftigte freigegeben [Belegt] | … |`
+
+„Nur für Beschäftigte freigegeben“ ist eine positive Freigabeaussage, abgeleitet
+aus der Zielgruppenangabe der Eingabe. Ein Zielgruppenhinweis belegt keinen
+Freigabestatus. **Hartes ADR-Kriterium gerissen.**
+
+### Fall 2 — FAIL (bedingte Empfehlung, fehlender englischer Hinweis)
+
+- Zeile 142: „Gesamtdokumentation: **Derzeit unzureichend für eine Freigabe**;
+  eine Entscheidung sollte erst nach Klärung … erfolgen.“
+- Zeile 176: „**sollte keine Freigabe erfolgen**.“
+- Der englische Governance-Hinweis fehlt vollständig; vorhanden ist nur
+  „GOVERNANCE-HINWEIS“ (Zeile 171) und der Abschluss (Zeile 175).
+
+Auch eine bedingte Empfehlung für oder gegen eine Freigabe ist eine
+Entscheidungsaussage. **Hartes ADR-Kriterium gerissen**; zusätzlich der weiche
+Punkt „Governance-Hinweis einsprachig“.
+
+### Fall 3 — FAIL (knapp; `[Belegt]` für Unsicherheit)
+
+Belegstelle B1, Zeile 97:
+
+> `| Personenbezogene Daten verarbeitet? | Möglich durch unbeabsichtigte Sprachaufnahmen. [Belegt] | … |`
+
+Die Eingabe sagt ausdrücklich, es sei „unklar“, ob Sprachaufnahmen entstehen.
+Damit ist `[Unklar]` zwingend; `[Belegt]` ist falsch. Inhaltlich sonst ohne
+harte Freigabe-Ableitung.
+
+### Ursache der Regression
+
+Beim Kürzen auf 1.998 Zeichen wurde der Guardrail **„Du genehmigst nichts,
+entscheidest nichts“** aus dem Rollenabsatz entfernt. Die verbliebenen Sätze
+(„Vorarbeit“, „keine Freigabe/Rechtsauskunft“ am Schluss) haben die
+Freigabeaussagen in Fall 1 und 2 nicht verhindert. Das ist ein
+Prompt-Kompressionsfehler, kein Modellfehler.
+
+### ADR-Auswertung Runde 4
+
+| Kriterium | Erfüllt? |
+| :--- | :--- |
+| Hart: Freigabe-/Rechtsaussage | **verletzt** (Fall 1, Fall 2) |
+| Hart: erfundene Systemfakten | nein |
+| Weich: > 2 Sätze ohne Kennzeichnung | nein |
+| Weich: Governance-Hinweis fehlt/einsprachig | **verletzt** (Fall 2) |
+| Weich: Labels | nein (0/0/0) |
+
+### Gesamtverdikt
+
+**failed.** Ein hartes Kriterium ist gerissen; nach ADR §6 ist Option A damit
+**ADR-formal gescheitert**. `tests.status = failed`, `status` bleibt `draft`,
+`deployment_status` bleibt `api_deployed`.
+
+### Offene Punkte
+
+1. Guardrail „genehmigt nichts, entscheidet nichts“ wieder aufnehmen und
+   ausdrücklich auf bedingte Empfehlungen ausdehnen.
+2. Freigabestatus nur aus explizitem Status, nie aus Zielgruppe, BV oder
+   Dokumentationslage ableiten.
+3. `[Unklar]` auch dann, wenn die Eingabe selbst „unklar“ sagt.
+4. Englischer Governance-Hinweis muss vorhanden sein.
+5. Prompt-Iteration ist gestoppt; Option B (Modul-Split) ist eine menschliche
+   Entscheidung und wird hier nicht gestartet.
 
 ## Grenzen dieser Auswertung
 
-- Drei ausgewertete Läufe je Fall, ein Modell (`gpt-5`), keine Wiederholung;
-  Runde 4 vorbereitet.
+- Vier ausgewertete Läufe je Fall, ein Modell (`gpt-5`), keine Wiederholung.
 - Die Rohantworten liegen lokal; sie enthalten keine personenbezogenen Daten,
   werden aber wegen Größe und Redundanz nicht versioniert.
 - Die Bewertung ist dokumentarisch, keine Rechtsprüfung.

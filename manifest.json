@@ -59,7 +59,7 @@
       "tests/zoom-ai-companion.md",
       "tests/audiomoth-birdnet.md"
     ],
-    "status": "partial",
+    "status": "failed",
     "data_policy": "Nur oeffentliche oder synthetische Eingaben; keine personenbezogenen, vertraulichen oder pruefungsrelevanten Daten."
   },
   "evidence": [

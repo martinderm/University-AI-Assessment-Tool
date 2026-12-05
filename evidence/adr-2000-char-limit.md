@@ -171,10 +171,24 @@ ADR-formal **nicht gescheitert**. `tests.status = partial`, Top-Level `draft`.
 (gezielt Fall 3 Labels) folgt, ist eine menschliche Entscheidung und keine
 automatische Folge dieses ADR.
 
-**Runde 4 (Prompt 1.998, vorbereitet):** Der englische Teil ist auf Kurzfassung
-plus Governance-Hinweis begrenzt, `[Unklar]` gilt ausdrücklich auch für
-Unsicherheit aus der Nutzereingabe, Modul F ist als Best-Practice-Tabelle
-festgelegt. Der Lauf steht aus.
+**Runde 4 (Prompt 1.998): failed.** Alle drei Fälle FAIL. Fall 1 leitete aus der
+Zielgruppe „derzeit nur für Beschäftigte freigegeben [Belegt]“ ab; Fall 2 gab
+eine bedingte Empfehlung („sollte keine Freigabe erfolgen“) und ließ den
+englischen Governance-Hinweis weg; Fall 3 setzte `[Belegt]` für eine von der
+Eingabe als unklar bezeichnete Sprachdaten-Frage. Positiv: 0/0/0 übersetzte
+Labels, je eine Frage pro Rückfrage, „nicht freigegeben“ korrekt übernommen.
+
+Damit ist ein **hartes Kriterium** aus §6 gerissen. Option A ist **ADR-formal
+gescheitert**. `tests.status = failed`, `status = draft`.
+
+Ursache: Beim Kürzen wurde der Guardrail „Du genehmigst nichts, entscheidest
+nichts“ entfernt. Ein weiterer Prompt-Fix ist möglich, wird aber **nicht mehr
+automatisch** verfolgt.
+
+**Entscheidung:** Die Prompt-Iteration ist gestoppt. **Option B (Modul-Split)**
+ist als Konsequenz offen und **menschlich zu entscheiden**; sie wird hier
+ausdrücklich **nicht gestartet**. Ebenso offen ist, ob der Live-Prompt trotz
+`failed` unverändert bleibt oder zurückgesetzt wird.
 
 **Status dieser Abweichung:** offen, **menschlich zu bestätigen**. Sie ist
 technisch begründet (die Fehler sind promptseitig adressierbar, ein Modul-Split
