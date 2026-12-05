@@ -8,7 +8,7 @@
   4 (1.998) **failed**
 - **Rohantworten:** `evidence/raw/*.json` (lokal, nicht im Repo; Stand Runde 4)
 - **Status:** `tests.status = failed`, Top-Level `draft` (keine Freigabe, kein
-  `approved`)
+  `approved`); deployter Prompt = Runde-3-Stand 1.959 (Rollback)
 
 ## Runde 1 — Prompt 1.817 (2026-12-05)
 
@@ -320,9 +320,28 @@ Prompt-Kompressionsfehler, kein Modellfehler.
 5. Prompt-Iteration ist gestoppt; Option B (Modul-Split) ist eine menschliche
    Entscheidung und wird hier nicht gestartet.
 
+## Pilotenabschluss und Rollback (2026-12-05)
+
+Der Pilot wird als **draft/failed** abgeschlossen. `tests.status` bleibt
+`failed`, weil Option A nach ADR §6 gescheitert ist (Runde 4 riss ein hartes
+Kriterium). `status` bleibt `draft`, `deployment_status` bleibt `api_deployed`.
+
+Der **deployte Prompt** wurde auf den **Runde-3-Stand (1.959 Zeichen, Commit
+`898a459`)** zurückgerollt: `PUT` 200, `GET` 200 mit 1.959 gespeicherten
+Zeichen. Dieser Stand erzielte in Runde 3 `partial` (Fall 1/2 PASS WITH
+CHANGES, Fall 3 nur Label-Fehler) und enthält den Freigabe-Guardrail.
+
+Damit gilt: Der Live-Prompt entspricht dem Runde-3-Stand, der formale
+Teststatus bleibt jedoch `failed`. Es wird **nicht** behauptet, der Pilot sei
+bestanden; ein erneuter Test des 1.959er Stands ist nicht Teil des Abschlusses.
+Option B (Modul-Split) bleibt eine offene menschliche Entscheidung.
+
+Frontmatter-Kennzeichnung: `version: 0.3.2-rollback`, `rollback_note`.
+
 ## Grenzen dieser Auswertung
 
-- Vier ausgewertete Läufe je Fall, ein Modell (`gpt-5`), keine Wiederholung.
+- Vier ausgewertete Läufe je Fall, ein Modell (`gpt-5`), keine Wiederholung;
+  der Rollback auf 1.959 wurde nicht erneut getestet.
 - Die Rohantworten liegen lokal; sie enthalten keine personenbezogenen Daten,
   werden aber wegen Größe und Redundanz nicht versioniert.
 - Die Bewertung ist dokumentarisch, keine Rechtsprüfung.

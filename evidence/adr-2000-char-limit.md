@@ -29,7 +29,7 @@ die Wissensbasis über die Knowledge Base (RAG) beziehen.
 
 ### Option A — Kurzprompt + vollständiges Framework als Knowledge Base (gewählt)
 
-Ein API-kompatibler Prompt von **1.998 Zeichen** definiert Rolle,
+Ein API-kompatibler Prompt von **1.959 Zeichen** definiert Rolle,
 Prozess, Rückfrage- und Kennzeichnungsregeln, Grenzen und Pflichtabschluss.
 Das vollständige Framework (Systemprompt v0.3, Best-Practice-Modell, Vorlagen,
 Beispielfall, Adaptionsleitfaden) liegt als Knowledge Base vor.
@@ -187,8 +187,30 @@ automatisch** verfolgt.
 
 **Entscheidung:** Die Prompt-Iteration ist gestoppt. **Option B (Modul-Split)**
 ist als Konsequenz offen und **menschlich zu entscheiden**; sie wird hier
-ausdrücklich **nicht gestartet**. Ebenso offen ist, ob der Live-Prompt trotz
-`failed` unverändert bleibt oder zurückgesetzt wird.
+ausdrücklich **nicht gestartet**.
+
+## 6b. Pilot-Abschluss und Rollback (2026-12-05, Nutzerentscheidung)
+
+Der Pilotenstatus wird als **draft/failed** abgeschlossen:
+`status = draft`, `tests.status = failed`, `deployment_status = api_deployed`.
+Option A gilt nach §6 als gescheitert; das bleibt so dokumentiert.
+
+Der Live-Prompt wird auf den **Runde-3-Stand (1.959 Zeichen, Commit `898a459`)**
+zurückgerollt. Begründung: Dieser Stand hatte den korrekten Freigabe-Guardrail,
+0/0/0 übersetzte Labels in Fall 1/2 und nur einen weichen Fehler (Fall 3,
+114 Labels). Der Runde-4-Prompt (1.998) ist verworfen.
+
+Wichtig für die Lesart der Evidenz:
+
+- **Deployter Prompt** = Runde-3-Stand, der in Runde 3 `partial` erzielte.
+- **Teststatus des Piloten** = `failed`, weil Option A ADR-formal gescheitert ist
+  und der Runde-4-Lauf drei harte Fehler zeigte.
+- Es wird **nicht** behauptet, der Pilot sei mit dem Rollback bestanden. Ein
+  erneuter Test des 1.959er Stands ist nicht Teil dieses Abschlusses.
+
+Der Rollback ist im Prompt-Frontmatter als `version: 0.3.2-rollback` und in
+`rollback_note` gekennzeichnet. Option B (Modul-Split) bleibt die offene
+menschliche Entscheidung.
 
 **Status dieser Abweichung:** offen, **menschlich zu bestätigen**. Sie ist
 technisch begründet (die Fehler sind promptseitig adressierbar, ein Modul-Split
@@ -214,8 +236,8 @@ gelten. Ohne Bestätigung bleibt der Status `draft`.
 | :--- | :--- | :--- |
 | Prompt-Limit | 2.000 Zeichen | Academic AI API Docs v1.0.7, Create Tailored AI |
 | Originalprompt | 21.734 Zeichen | `prompt/system-prompt-v03.md` (Commit 8658439) |
-| Kurzprompt | 1.998 Zeichen | `prompt/system-prompt-boku-2000.md` |
-| Kurzprompt (Runde 3) | 1.959 Zeichen | Stand vor dem vierten Prompt |
+| Kurzprompt | 1.959 Zeichen | `prompt/system-prompt-boku-2000.md` (Rollback auf Runde 3) |
+| Kurzprompt (Runde 4) | 1.998 Zeichen | verworfen, siehe §6a |
 | Kurzprompt (Runde 2) | 1.900 Zeichen | Stand vor dem dritten Prompt |
 | Kurzprompt (Runde 1) | 1.817 Zeichen | Stand vor dem Review-Nachtrag |
 | Create-`name` | 19 Zeichen / 50 | Manifest `academic_ai.api_name` |
