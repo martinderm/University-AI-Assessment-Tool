@@ -1,0 +1,6 @@
+Wir überlegen, Zoom AI Companion für Meeting-Zusammenfassungen im
+Universitätsbetrieb zu nutzen. Es ist derzeit nicht freigegeben.
+Bekannt ist: Meeting-Aufzeichnungen und Transkripte können an den
+Anbieter verarbeitet werden; Hosting und Subprozessoren sind öffentlich
+nicht vollständig dokumentiert. Betroffen wären Beschäftigte in Meetings.
+Was müssen wir vor einer Entscheidung prüfen?

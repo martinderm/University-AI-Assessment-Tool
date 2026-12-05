@@ -1,0 +1,13 @@
+# Local runtime state - never commit
+.agents/session.lock
+.agents/session.lock.guard
+
+# Raw test responses: large, local evidence only; summarised in evidence/test-evidence.md
+evidence/raw/
+
+# Local secrets
+config/.env
+
+# Python
+__pycache__/
+*.py[cod]

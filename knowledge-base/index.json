@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "knowledge_base_name": "UAAT BOKU Framework v0.3",
+  "purpose": "Full UAAT framework as retrieval context for the API-compatible short prompt (prompt/system-prompt-boku-2000.md).",
+  "upstream": {
+    "repo": "https://github.com/pholubar/University-AI-Assessment-Tool",
+    "commit": "865843970d4ceb2bd567edc63272abb8d8565711",
+    "path_prefix": "github-upload-v03/"
+  },
+  "ingestion": {
+    "format_note": "The API supports PDF, DOC, DOCX, TXT and other text formats. Markdown is shipped as UTF-8 .txt under upload/ because TXT is explicitly supported; source/ keeps the original Markdown.",
+    "upload_endpoint": "POST /api/v1/knowledge-base/{knowledge_base_id}/files (multipart/form-data, field 'file', max 50 MB per file)",
+    "ingest_endpoint": "POST /api/v1/knowledge-base/{knowledge_base_id}/ingest",
+    "status_endpoint": "GET /api/v1/knowledge-base/{knowledge_base_id}/status",
+    "manual_step": "Ingestion is NOT automatic. Upload all files, then trigger /ingest, then poll /status until state is 'ready'.",
+    "link_note": "A Tailored AI can be linked to exactly one Knowledge Base: POST /api/v1/tailored-ai/{tailored_ai_id}/knowledge-base with {\"knowledgeBaseId\": \"<uuid>\"}. The KB must be ready first; otherwise chat returns KB_UNAVAILABLE (error 603).",
+    "order_note": "File names are numbered to keep a stable order in the upload log. The API ingests per file; ordering is documentation only, not a ranking."
+  },
+  "files": [
+    {
+      "order": 1,
+      "source": "source/01-system-prompt-v03.md",
+      "upload": "upload/01_uaat-system-prompt-v03.txt",
+      "upstream_path": "github-upload-v03/prompt/system-prompt-v03.md",
+      "title": "UAAT Systemprompt v0.3 (full framework)",
+      "license": "MIT",
+      "role": "Authoritative process definition: modules 0, Websuche, Stufen 0-3, Module D/E/F, notation and governance handover.",
+      "bytes_note": "Reference original; the API sends the short prompt, this file carries the full detail. The Websuche module describes the original Custom-GPT configuration and is not active in this API deployment (no web search); the short prompt binds the model to the Knowledge Base."
+    },
+    {
+      "order": 2,
+      "source": "source/02-best-practice-model-v01.md",
+      "upload": "upload/02_best-practice-model-v01.txt",
+      "upstream_path": "github-upload-v03/best-practice-model/model-v01.md",
+      "title": "Best-Practice-Modell v0.1 (4 dimensions, 22 criteria)",
+      "license": "CC BY 4.0",
+      "role": "Sollzustand and criteria for module F (Best-Practice-Vergleich).",
+      "bytes_note": ""
+    },
+    {
+      "order": 3,
+      "source": "source/03-ki-steckbrief-template.md",
+      "upload": "upload/03_ki-steckbrief-template.txt",
+      "upstream_path": "github-upload-v03/templates/ki-steckbrief-template.md",
+      "title": "KI-Steckbrief Vorlage",
+      "license": "CC BY 4.0",
+      "role": "Output skeleton for Stufe 0-3 including A/B layers and governance note.",
+      "bytes_note": ""
+    },
+    {
+      "order": 4,
+      "source": "source/04-dsfa-vorbereitung-template.md",
+      "upload": "upload/04_dsfa-vorbereitung-template.txt",
+      "upstream_path": "github-upload-v03/templates/dsfa-vorbereitung-template.md",
+      "title": "DSFA-Vorbereitungsvorlage",
+      "license": "CC BY 4.0",
+      "role": "Structure for module D (DSFA preparation) incl. DSFA-AV and risk scoring.",
+      "bytes_note": ""
+    },
+    {
+      "order": 5,
+      "source": "source/05-example-gpai-system.md",
+      "upload": "upload/05_example-gpai-system.txt",
+      "upstream_path": "github-upload-v03/examples/example-gpai-system.md",
+      "title": "Beispiel-Steckbrief GPAI-System (anonymisiert)",
+      "license": "CC BY 4.0",
+      "role": "Worked example for tone, depth and table usage.",
+      "bytes_note": "Fictional institution; technical details follow public vendor documentation."
+    },
+    {
+      "order": 6,
+      "source": "source/06-adaptation-guide.md",
+      "upload": "upload/06_adaptation-guide.txt",
+      "upstream_path": "github-upload-v03/docs/adaptation-guide.md",
+      "title": "Adaptionsleitfaden",
+      "license": "CC BY 4.0",
+      "role": "Institutional adaptation rules and CC BY attribution requirements.",
+      "bytes_note": ""
+    }
+  ],
+  "licenses": {
+    "mit": "licenses/LICENSE-MIT.txt",
+    "cc_by": "licenses/LICENSE-CC-BY.txt"
+  },
+  "data_classification": "public",
+  "updated_at": "2026-12-05"
+}
