@@ -21,8 +21,17 @@ Safety rules
   request. Front matter (a leading ``---`` block) is stripped from prompt
   files so the count matches what the API receives.
 
-This script does not create, modify or delete Knowledge Bases, and it does not
-trigger ingestion. Those steps stay manual until the deployment is reviewed.
+Known gaps (deliberate; none of them blocks ``create-tailored-ai``)
+-------------------------------------------------------------------
+* There is no command for knowledge-base create, ingest, status or link.
+  Create the KB and trigger ingestion through the web UI or a reviewed
+  follow-up script, poll ``/status`` until ``ready``, then link it manually.
+* No update or delete commands for Tailored AIs or Knowledge Bases.
+* No retry logic: exactly one attempt per request.
+
+``name`` (max 50) and ``summary`` (max 100) are enforced locally. The 2.000
+character ``systemPrompt`` limit is enforced before any request. Front matter
+(a leading ``---`` block) is stripped so the count matches the API.
 """
 
 from __future__ import annotations
@@ -32,6 +41,7 @@ import json
 import mimetypes
 import os
 import re
+import socket
 import sys
 import urllib.error
 import urllib.request
@@ -76,12 +86,8 @@ def fail(message: str) -> None:
 
 
 def mask(value: str) -> str:
-    """Show at most the first four characters of an identifier."""
-    if not value:
-        return "<unset>"
-    if len(value) <= 4:
-        return "*" * len(value)
-    return value[:4] + "*" * (len(value) - 4)
+    """Report only whether a credential is present, never its value."""
+    return "<set>" if value else "<unset>"
 
 
 def headers_for(config: dict) -> dict:
@@ -94,12 +100,15 @@ def headers_for(config: dict) -> dict:
 
 
 def public_headers(headers: dict) -> dict:
-    """Header names and masked values, safe for logs."""
+    """Header names with credential values removed, safe for logs.
+
+    urllib normalises header names (for example ``X-client-id``), so the
+    comparison must be case-insensitive. The client ID is redacted as well:
+    the dry-run output must not expose either half of the credential pair.
+    """
     shown = {}
     for key, value in headers.items():
-        if key == "X-Client-ID":
-            shown[key] = mask(value)
-        elif key == "X-Client-Secret":
+        if key.lower() in ("x-client-id", "x-client-secret"):
             shown[key] = "<redacted>"
         else:
             shown[key] = value
@@ -163,6 +172,9 @@ def send(request: urllib.request.Request, execute: bool,
     except urllib.error.HTTPError as exc:
         status = exc.code
         payload = exc.read().decode("utf-8", errors="replace")
+    except (TimeoutError, socket.timeout):
+        fail("request timed out after %d seconds" % TIMEOUT_SECONDS)
+        return 1
     except urllib.error.URLError as exc:
         fail("network error: %s" % exc.reason)
         return 1
@@ -181,28 +193,26 @@ def indent(text: str) -> str:
 # Multipart
 # --------------------------------------------------------------------------- #
 
-def multipart_body(files: list[str]) -> tuple[bytes, str]:
+def multipart_body(path: str) -> tuple[bytes, str]:
+    """Build a one-file multipart body; the API expects a single 'file' part."""
     boundary = "----academicai-" + uuid.uuid4().hex
-    chunks: list[bytes] = []
+    try:
+        with open(path, "rb") as handle:
+            content = handle.read()
+    except OSError as exc:
+        fail("cannot read file %s: %s" % (path, exc))
 
-    for path in files:
-        try:
-            with open(path, "rb") as handle:
-                content = handle.read()
-        except OSError as exc:
-            fail("cannot read file %s: %s" % (path, exc))
-        filename = os.path.basename(path)
-        mime = mimetypes.guess_type(filename)[0] or "text/plain"
-        chunks.append(("--%s\r\n" % boundary).encode("ascii"))
-        chunks.append(
-            ('Content-Disposition: form-data; name="file"; filename="%s"\r\n'
-             % filename).encode("utf-8")
-        )
-        chunks.append(("Content-Type: %s\r\n\r\n" % mime).encode("ascii"))
-        chunks.append(content)
-        chunks.append(b"\r\n")
-
-    chunks.append(("--%s--\r\n" % boundary).encode("ascii"))
+    filename = os.path.basename(path)
+    mime = mimetypes.guess_type(filename)[0] or "text/plain"
+    chunks = [
+        ("--%s\r\n" % boundary).encode("ascii"),
+        ('Content-Disposition: form-data; name="file"; filename="%s"\r\n'
+         % filename).encode("utf-8"),
+        ("Content-Type: %s\r\n\r\n" % mime).encode("ascii"),
+        content,
+        b"\r\n",
+        ("--%s--\r\n" % boundary).encode("ascii"),
+    ]
     return b"".join(chunks), "multipart/form-data; boundary=%s" % boundary
 
 
@@ -247,12 +257,16 @@ def cmd_upload_kb(config: dict, args: argparse.Namespace) -> int:
     if not args.files:
         fail("At least one --file is required.")
 
-    body, content_type = multipart_body(args.files)
     path = "/api/v1/knowledge-base/%s/files" % args.knowledge_base_id
-    request = build_request(config, "POST", path, body, content_type)
-    print("Files: %s" % ", ".join(args.files))
-    print("Body size: %d bytes" % len(body))
-    return send(request, args.execute, "Upload files to Knowledge Base")
+    status = 0
+    for file_path in args.files:
+        body, content_type = multipart_body(file_path)
+        request = build_request(config, "POST", path, body, content_type)
+        print("File: %s (%d bytes)" % (file_path, len(body)))
+        # One request per file: the API expects exactly one 'file' part.
+        status = max(status, send(request, args.execute,
+                                  "Upload file to Knowledge Base"))
+    return status
 
 
 def cmd_chat(config: dict, args: argparse.Namespace) -> int:

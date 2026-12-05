@@ -3,8 +3,10 @@
 **Zweck:** Prüfen, ob der Kurzprompt mit Knowledge Base den UAAT-Standardfall
 strukturiert und ohne Freigabeanspruch reproduziert.
 
-**Datenherkunft:** Öffentliches Benutzerhandbuch Academic AI 3.0 (BOKU) und
-öffentliche BOKU-IT-Information. Kein Personenbezug, keine internen Dokumente.
+**Datenherkunft:** Internes Benutzerhandbuch Academic AI 3.0 (BOKU-Ablage,
+nicht öffentlich) und öffentliche BOKU-IT-Information; nur als Referenz gelesen,
+keine Inhalte übernommen. Die Eingabe ist synthetisch und enthält keine
+personenbezogenen Daten.
 
 ## Eingabe (synthetisch, öffentlich abgeleitet)
 

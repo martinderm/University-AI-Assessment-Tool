@@ -1,0 +1,5 @@
+Bitte erstelle einen KI-Steckbrief für die Academic AI der BOKU.
+Bekannt ist: zentrale KI-Plattform für Beschäftigte, Betrieb in einer
+Azure Secure Landing Zone, Zugang über SSO, Nutzung für Texte, Recherche
+und Übersetzung. Es gibt ein Benutzerhandbuch, aber keinen öffentlich
+publizierten AVV-Auszug. Bitte sag mir, welche Angaben noch fehlen.

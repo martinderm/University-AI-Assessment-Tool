@@ -9,8 +9,9 @@ API-Aufrufe und keine Zugangsdaten.
 - Keine Secrets, keine Client-IDs, keine vollständigen Response-Bodies mit
   personenbezogenen Daten. Nur Statuscodes, IDs (gekürzt), Zustände und
   Artefakt-Hashes.
-- Jeder `--execute`-Lauf braucht eine vorherige Zeile mit Modus `dry-run` und
-  eine Freigabe durch die fachliche Eigentümerschaft.
+- Die Pilotfreigabe vom 2026-12-05 deckt Anlage, Dry-Run und die drei Testfälle
+  im Draft. Ein Produktivbetrieb braucht zusätzlich die Freigabe der fachlichen
+  Eigentümerschaft und die Governance-Schritte aus dem Manifest.
 - Vor dem Linking muss die Knowledge Base `state: ready` erreichen.
 - Ein fehlgeschlagener Schritt wird nicht überschrieben, sondern als neue Zeile
   ergänzt.
@@ -20,16 +21,27 @@ API-Aufrufe und keine Zugangsdaten.
 | Feld | Wert |
 | :--- | :--- |
 | Basis-URL | `https://ca-backend-bokai-prod.blackplant-d483a803.swedencentral.azurecontainerapps.io` |
-| Quelle der Basis-URL | `D:\Programs\AcademicAI-Proxy\.env` (`ACADEMICAI_BASE_URL`), vom Nutzer bestätigt; offizielle Bestätigung durch BOKU-IT offen |
+| Quelle der Basis-URL | AcademicAI-Proxy `.env`, Variable `ACADEMICAI_BASE_URL`, vom Nutzer bestätigt; offizielle Bestätigung durch BOKU-IT als Produktionsgate offen |
 | API-Version | `/api/v1` (Docs v1.0.7) |
 | Credentials | geteilter AcademicAI-Proxy-Client, freigegeben (Nutzerentscheidung 2026-12-05); Secret-Bereitstellung über `ACADEMIC_AI_CLIENT_ID` / `ACADEMIC_AI_CLIENT_SECRET` aus der Umgebung offen; nie im Repo |
 | Berechtigungen | `USE_API_TAILORED_AI` bestätigt; `USE_API_LLM` (Chat) und `ACCESS_API_MONITOR_CREDIT` (Kosten) beim ersten Call verifizieren |
+
+## Anlage-Parameter (Create-Call)
+
+| Feld | Wert | Grenze |
+| :--- | :--- | :--- |
+| `name` | `UAAT BOKU (Entwurf)` | 50; 19 Zeichen |
+| `summary` | `Entwurf: KI-Steckbrief- und DSFA-Vorarbeit für Universitäten.` | 100; 61 Zeichen |
+| `systemPrompt` | `prompt/system-prompt-boku-2000.md` | 2.000; 1.817 Zeichen |
+
+Der Entwurfsstatus steht bewusst in `name` und `summary`, damit das Objekt auch
+in der Academic-AI-Oberfläche nicht als freigegeben erscheint.
 
 ## Log
 
 | Datum | Schritt | Endpoint / Ziel | Modus | Ergebnis | Modell | Prompt-Chars | KB-State | Notiz |
 | :--- | :--- | :--- | :--- | :--- | :--- | ---: | :--- | :--- |
-| 2026-12-05 | Repo-Setup, Overlay, lokale Validierung | — | lokal | ok | — | 1949 | — | Kein API-Kontakt |
+| 2026-12-05 | Repo-Setup, Overlay, lokale Validierung | — | lokal | ok | — | 1817 | — | Kein API-Kontakt |
 |  | `list-models` | `GET /api/v1/llm/models` | dry-run |  |  |  |  |  |
 |  | `list-tailored-ais` | `GET /api/v1/tailored-ai/` | dry-run |  |  |  |  |  |
 |  | Knowledge Base anlegen | `POST /api/v1/knowledge-base/` | dry-run |  |  |  |  |  |

@@ -4,9 +4,11 @@
 Einstufung und die Grundrechte-Folgenabschätzung (Art. 27 AI Act) korrekt
 adressiert, ohne die Forschungsfreiheit zu verkürzen.
 
-**Datenherkunft:** Öffentliche Projektbeschreibung zu AudioMoth/BirdNET und die
-öffentlich verfügbare Betriebsvereinbarung Forschungs-KI (AudioMoth). Keine
-Audiodaten, keine Standortdaten von Personen, keine Rohdaten.
+**Datenherkunft:** Öffentlich zugängliche Projektbeschreibung zu
+AudioMoth/BirdNET sowie die **interne** Betriebsvereinbarung Forschungs-KI
+(AudioMoth, nicht öffentlich; nur als Referenz gelesen, keine Inhalte
+übernommen). Keine Audiodaten, keine Standortdaten von Personen, keine
+Rohdaten.
 
 ## Eingabe (synthetisch, öffentlich abgeleitet)
 

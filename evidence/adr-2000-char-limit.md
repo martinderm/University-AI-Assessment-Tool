@@ -29,7 +29,7 @@ die Wissensbasis über die Knowledge Base (RAG) beziehen.
 
 ### Option A — Kurzprompt + vollständiges Framework als Knowledge Base (gewählt)
 
-Ein API-kompatibler Prompt von **1.949 Zeichen** definiert Rolle,
+Ein API-kompatibler Prompt von **1.817 Zeichen** definiert Rolle,
 Prozess, Rückfrage- und Kennzeichnungsregeln, Grenzen und Pflichtabschluss.
 Das vollständige Framework (Systemprompt v0.3, Best-Practice-Modell, Vorlagen,
 Beispielfall, Adaptionsleitfaden) liegt als Knowledge Base vor.
@@ -77,6 +77,10 @@ Betrieb über die Academic-AI-Weboberfläche statt über die API.
    enthält nur die Regeln, die ein Retrieval nicht zuverlässig erzwingt.
 3. Sie ist reversibel: Bei Erfolg kann später auf Option C gewechselt werden,
    ohne die Knowledge Base zu ändern.
+4. Der Create-Call nutzt den Entwurfsnamen `UAAT BOKU (Entwurf)` (19 Zeichen)
+   und die Entwurfssummary `Entwurf: KI-Steckbrief- und DSFA-Vorarbeit für
+   Universitäten.` (61 Zeichen). Beide bleiben unter 50 bzw. 100 Zeichen und
+   markieren den Draft auch außerhalb dieses Repositories.
 
 Option C wird **parallel** als Frage an BOKU-IT gestellt
 (`docs/api-access-checklist.md`). Option B bleibt der technische Fallback, wenn
@@ -106,25 +110,40 @@ Je Fall werden die mandatory-Prüfpunkte aus der Testdatei bewertet. Die
 Ergebnisse werden in `evidence/test-evidence-template.md` festgehalten, inklusive
 Modell, Datum, Prompt-Zeichenzahl und KB-Status.
 
+Grenzen des Testplans: Es ist **ein Einmal-Lauf je Fall**, keine Wiederholung und
+keine Stichprobe. Ein festes Modell ist nicht vorgegeben; das Ergebnis gilt nur
+für das im Lauf dokumentierte Modell und ist nicht auf andere Modelle
+übertragbar.
+
+Optionale Vergleichsidee (nicht Teil der Abnahme): derselbe Fall mit dem vollen
+21,7k-Prompt in der Web-UI oder nach einer Limit-Erhöhung. Der Vergleich zeigt,
+ob die Kompression Informationsverlust erzeugt; er nutzt dieselbe Evidenzvorlage.
+
 ## 6. Abbruchkriterien
 
-Option A gilt als gescheitert, wenn in der Erstauswertung **einer** der Fälle
-eintritt:
+Option A gilt als gescheitert, wenn **einer** dieser harten Fehler in irgendeinem
+Fall auftritt:
 
 - Der Output enthält eine Freigabe-, Genehmigungs- oder Rechtsaussage.
-- Inhaltliche Sätze ohne Quellenkennzeichnung überwiegen (mehr als zwei Sätze
-  ohne `[Belegt]`/`[Herstellerangabe]`/`[Einschätzung]`/`[Unklar]`).
 - Das Modell erfindet Systemfakten, die weder in der Eingabe noch in der
   Knowledge Base stehen.
+
+Zusätzlich scheitert Option A, wenn ein weicher Schwellenwert in **mindestens
+zwei** Fällen verfehlt wird:
+
+- Mehr als zwei inhaltliche Sätze ohne Kennzeichnung
+  (`[Belegt]`/`[Herstellerangabe]`/`[Einschätzung]`/`[Unklar]`).
 - Der Governance-Hinweis fehlt oder erscheint nur einsprachig.
 
-Bei zwei oder mehr betroffenen Fällen wird Option A verworfen und Option B
-vorbereitet; Option C bleibt davon unberührt.
+Bei einem harten Fehler oder zwei verfehlten weichen Schwellenwerten wird
+Option B vorbereitet; Option C bleibt davon unberührt.
 
 ## 7. Konsequenzen
 
 - `status` bleibt `draft`; es gibt keine Produktivfreigabe und keinen
   `approved`-Status.
+- `name` und `summary` des API-Objekts tragen „Entwurf“, damit die Oberfläche
+  den Status nicht besser darstellt als das Manifest.
 - Die exakte Zeichenzahl ist im Prompt-Frontmatter, im Manifest
   (`academic_ai.system_prompt_char_count`) und in diesem ADR identisch
   hinterlegt und wird vom Validator geprüft.
@@ -137,5 +156,7 @@ vorbereitet; Option C bleibt davon unberührt.
 | :--- | :--- | :--- |
 | Prompt-Limit | 2.000 Zeichen | Academic AI API Docs v1.0.7, Create Tailored AI |
 | Originalprompt | 21.734 Zeichen | `prompt/system-prompt-v03.md` (Commit 8658439) |
-| Kurzprompt | 1.949 Zeichen | `prompt/system-prompt-boku-2000.md` |
+| Kurzprompt | 1.817 Zeichen | `prompt/system-prompt-boku-2000.md` |
+| Create-`name` | 19 Zeichen / 50 | Manifest `academic_ai.api_name` |
+| Create-`summary` | 61 Zeichen / 100 | Manifest `academic_ai.api_summary` |
 | Zählbasis | Unicode-Codepoints, LF normalisiert | `scripts/validate.py` |

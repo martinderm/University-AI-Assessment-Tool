@@ -23,20 +23,24 @@
   },
   "academic_ai": {
     "base_url": "https://ca-backend-bokai-prod.blackplant-d483a803.swedencentral.azurecontainerapps.io",
-    "base_url_source": "D:\\Programs\\AcademicAI-Proxy\\.env, Variable ACADEMICAI_BASE_URL; vom Nutzer am 2026-12-05 bestaetigt. Offizielle Bestaetigung als API-Basis-URL durch BOKU-IT steht aus.",
+    "base_url_source": "AcademicAI-Proxy .env, Variable ACADEMICAI_BASE_URL (vom Nutzer am 2026-12-05 bestaetigt); offizielle Bestaetigung als API-Basis-URL durch BOKU-IT steht aus.",
     "api_client": {
       "type": "academicai-proxy-shared",
       "authorized": true,
       "authorized_by": "Nutzerentscheidung 2026-12-05",
       "credentials": "env/secret mechanism only"
     },
+    "api_name": "UAAT BOKU (Entwurf)",
+    "api_name_char_count": 19,
+    "api_summary": "Entwurf: KI-Steckbrief- und DSFA-Vorarbeit für Universitäten.",
+    "api_summary_char_count": 61,
     "tailored_ai_id": null,
     "api_client_id": null,
     "model": null,
     "knowledge_base_ids": [],
     "deployment_status": "not_deployed",
     "system_prompt": "prompt/system-prompt-boku-2000.md",
-    "system_prompt_char_count": 1949,
+    "system_prompt_char_count": 1817,
     "system_prompt_limit": 2000
   },
   "boku_governance": {

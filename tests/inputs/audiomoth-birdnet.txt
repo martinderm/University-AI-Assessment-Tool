@@ -1,0 +1,6 @@
+Ein Forschungsprojekt will AudioMoth-Rekorder und BirdNET zur
+automatisierten Vogelstimmenklassifikation einsetzen. Die Aufnahmen
+entstehen im Freiland, teilweise in der Nähe von Wegen. Es gibt eine
+eigene Betriebsvereinbarung für das Projekt. unklar ist, ob
+Sprachaufnahmen von Passanten erfasst werden und wie lange Rohaudio
+gespeichert wird. Bitte prüfe den Fall als KI-System.

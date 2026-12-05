@@ -10,14 +10,19 @@
 | Punkt | Stand |
 | :--- | :--- |
 | Basis-URL (Kandidat) | `https://ca-backend-bokai-prod.blackplant-d483a803.swedencentral.azurecontainerapps.io` |
-| Herkunft | `D:\Programs\AcademicAI-Proxy\.env`, Variable `ACADEMICAI_BASE_URL`; vom Nutzer am 2026-12-05 bestätigt |
+| Herkunft | AcademicAI-Proxy `.env`, Variable `ACADEMICAI_BASE_URL`; vom Nutzer am 2026-12-05 bestätigt |
 | Authentifizierung | Header `X-Client-ID` und `X-Client-Secret` |
 | Client/Berechtigung | **freigegeben:** der geteilte AcademicAI-Proxy-Client ist für Tailored AIs ausreichend und berechtigt (`USE_API_TAILORED_AI`, Nutzerentscheidung 2026-12-05); Client-ID/Secret liefert der Secret-Mechanismus, `api_client_id` bleibt bis dahin `null` |
 | API-Version | `/api/v1` (Cost, LLM, Tailored AI, Knowledge Base) |
 | Prompt-Limit | 2.000 Zeichen |
 | Zustandslosigkeit | API speichert keine Gesprächshistorie |
 
-## 1. Basis-URL bestätigen
+## 1. Basis-URL bestätigen (Produktionsgate)
+
+Der Pilot ist mit der Nutzerentscheidung vom 2026-12-05 für Anlage, Dry-Run und
+die drei Testfälle im Draft freigegeben. Die Bestätigung der offiziellen
+Basis-URL ist Voraussetzung für den Produktivbetrieb, nicht für diese
+Draft-Schritte.
 
 - [ ] Ist die oben genannte URL die **offizielle** API-Basis für diesen Client
       (nicht nur ein Proxy-Host)?
@@ -90,5 +95,6 @@ Offen:
 
 Antworten bitte schriftlich an die technische Pflege (`martinderm`) mit
 Verweis auf dieses Dokument. Ergebnisse werden in
-`evidence/deployment-log.md` und im Manifest eingetragen; eine mündliche
-Zusage genügt für einen `execute`-Lauf nicht.
+`evidence/deployment-log.md` und im Manifest eingetragen. Die Pilotfreigabe vom
+2026-12-05 deckt Anlage, Dry-Run und Tests im Draft; sie ist keine
+Produktionsfreigabe und keine mündliche Zusage für den Regelbetrieb.

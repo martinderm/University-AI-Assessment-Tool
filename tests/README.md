@@ -55,17 +55,20 @@ Mandatory across all cases:
 
 ## Running a case (only after access is confirmed)
 
+Each case has a pure input file under `tests/inputs/`. Send only that file; the
+case Markdown also contains the expected results and must never be used as the
+chat message.
+
 ```bash
 python scripts/academic_ai.py chat \
   --tailored-ai-id <uuid> \
   --model <model-name> \
-  --message-file tests/academic-ai.md \
+  --message-file tests/inputs/academic-ai.txt \
   --execute
 ```
 
-The prompt file must be read from the test's "Eingabe" section, not from the
-whole Markdown file. Copy the input block into a separate text file for the
-run and keep that file out of Git if it ever contains more than public data.
+The inputs are identical to the "Eingabe" block of the matching case file. If
+one changes, change both; `scripts/validate.py` does not compare them.
 
 ## What a run does not prove
 
