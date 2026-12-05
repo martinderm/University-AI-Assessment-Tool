@@ -22,8 +22,8 @@ API-Aufrufe und keine Zugangsdaten.
 | Basis-URL | `https://ca-backend-bokai-prod.blackplant-d483a803.swedencentral.azurecontainerapps.io` |
 | Quelle der Basis-URL | `D:\Programs\AcademicAI-Proxy\.env` (`ACADEMICAI_BASE_URL`), vom Nutzer bestätigt; offizielle Bestätigung durch BOKU-IT offen |
 | API-Version | `/api/v1` (Docs v1.0.7) |
-| Credentials | ausschließlich `ACADEMIC_AI_CLIENT_ID` / `ACADEMIC_AI_CLIENT_SECRET` aus der Umgebung; nie im Repo |
-| Berichtigungen | `USE_API_TAILORED_AI` (Tailored AI + Knowledge Base), `USE_API_LLM` (Chat), `ACCESS_API_MONITOR_CREDIT` (Kosten) — Bestätigung offen |
+| Credentials | geteilter AcademicAI-Proxy-Client, freigegeben (Nutzerentscheidung 2026-12-05); Secret-Bereitstellung über `ACADEMIC_AI_CLIENT_ID` / `ACADEMIC_AI_CLIENT_SECRET` aus der Umgebung offen; nie im Repo |
+| Berechtigungen | `USE_API_TAILORED_AI` bestätigt; `USE_API_LLM` (Chat) und `ACCESS_API_MONITOR_CREDIT` (Kosten) beim ersten Call verifizieren |
 
 ## Log
 

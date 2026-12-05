@@ -12,6 +12,7 @@
 | Basis-URL (Kandidat) | `https://ca-backend-bokai-prod.blackplant-d483a803.swedencentral.azurecontainerapps.io` |
 | Herkunft | `D:\Programs\AcademicAI-Proxy\.env`, Variable `ACADEMICAI_BASE_URL`; vom Nutzer am 2026-12-05 bestätigt |
 | Authentifizierung | Header `X-Client-ID` und `X-Client-Secret` |
+| Client/Berechtigung | **freigegeben:** der geteilte AcademicAI-Proxy-Client ist für Tailored AIs ausreichend und berechtigt (`USE_API_TAILORED_AI`, Nutzerentscheidung 2026-12-05); Client-ID/Secret liefert der Secret-Mechanismus, `api_client_id` bleibt bis dahin `null` |
 | API-Version | `/api/v1` (Cost, LLM, Tailored AI, Knowledge Base) |
 | Prompt-Limit | 2.000 Zeichen |
 | Zustandslosigkeit | API speichert keine Gesprächshistorie |
@@ -31,22 +32,25 @@
 
 ## 2. API-Client und Secrets
 
-- [ ] Wer legt den Client mit `MANAGE_API_CLIENTS` an, und unter welchem
-      „Responsible Entity“?
-- [ ] Wer erhält Client-ID und Secret, und über welchen Kanal (nicht E-Mail)?
-- [ ] Sind zwei Secrets für Rotation vorgesehen, und wer rotiert?
-- [ ] Wie werden Secrets im Betrieb abgelegt (Secret Store, nicht `.env` im
-      Repo)?
-- [ ] Welche Laufzeit/Abteilung trägt die Kosten?
+**Geklärt (Nutzerentscheidung 2026-12-05):** Der geteilte Client des
+AcademicAI-Proxy ist für Tailored AIs ausreichend und berechtigt. Es wird kein
+neuer Client beantragt.
+
+Offen:
+
+- [ ] Bereitstellung von Client-ID und Secret über den lokalen
+      Env-/Secret-Mechanismus (nicht per E-Mail, nicht im Repo).
+- [ ] Bestätigung, ob zwei Secrets für Rotation existieren und wer rotiert.
+- [ ] Responsible Entity und Kostenlast des geteilten Clients — nur zur
+      Dokumentation, keine Voraussetzung mehr für den Dry-Run.
 
 ## 3. Berechtigungen
 
-- [ ] `USE_API_TAILORED_AI` — Tailored AI und Knowledge Base
-- [ ] `USE_API_LLM` — Chat
-- [ ] `ACCESS_API_MONITOR_CREDIT` — Kostenübersicht
-- [ ] Welche Rolle ist dem Client zugewiesen, und welche Rolle ist für den
-      Pilot vorgesehen?
-- [ ] Gibt es zusätzliche Freigaben für RAG/Chat auf Dokumenten?
+- [x] `USE_API_TAILORED_AI` — bestätigt durch Nutzerentscheidung 2026-12-05
+- [ ] `USE_API_LLM` — beim ersten Chat-Call verifizieren; der geteilte Client
+      gilt als ausreichend berechtigt
+- [ ] `ACCESS_API_MONITOR_CREDIT` — nur für die Kostenübersicht nötig
+- [ ] Tatsächliche Rolle und zusätzliche RAG-Freigaben beim ersten Call prüfen
 
 ## 4. Limits und Betrieb
 

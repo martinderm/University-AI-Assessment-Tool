@@ -24,6 +24,12 @@
   "academic_ai": {
     "base_url": "https://ca-backend-bokai-prod.blackplant-d483a803.swedencentral.azurecontainerapps.io",
     "base_url_source": "D:\\Programs\\AcademicAI-Proxy\\.env, Variable ACADEMICAI_BASE_URL; vom Nutzer am 2026-12-05 bestaetigt. Offizielle Bestaetigung als API-Basis-URL durch BOKU-IT steht aus.",
+    "api_client": {
+      "type": "academicai-proxy-shared",
+      "authorized": true,
+      "authorized_by": "Nutzerentscheidung 2026-12-05",
+      "credentials": "env/secret mechanism only"
+    },
     "tailored_ai_id": null,
     "api_client_id": null,
     "model": null,
