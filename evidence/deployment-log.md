@@ -33,6 +33,7 @@ API-Aufrufe und keine Zugangsdaten.
 | `name` | `UAAT BOKU (Entwurf)` | 50; 19 Zeichen |
 | `summary` | `Entwurf: KI-Steckbrief- und DSFA-Vorarbeit für Universitäten.` | 100; 61 Zeichen |
 | `systemPrompt` | `prompt/system-prompt-boku-2000.md` | 2.000; 1.817 Zeichen |
+| `tailored_ai_id` | `d219a578-6b4f-4386-baf6-727a8d01653d` | vergeben am 2026-12-05 |
 
 Der Entwurfsstatus steht bewusst in `name` und `summary`, damit das Objekt auch
 in der Academic-AI-Oberfläche nicht als freigegeben erscheint.
@@ -42,6 +43,7 @@ in der Academic-AI-Oberfläche nicht als freigegeben erscheint.
 | Datum | Schritt | Endpoint / Ziel | Modus | Ergebnis | Modell | Prompt-Chars | KB-State | Notiz |
 | :--- | :--- | :--- | :--- | :--- | :--- | ---: | :--- | :--- |
 | 2026-12-05 | Repo-Setup, Overlay, lokale Validierung | — | lokal | ok | — | 1817 | — | Kein API-Kontakt |
+| 2026-12-05 (Uhrzeit nicht übermittelt) | Tailored AI anlegen | `POST /api/v1/tailored-ai/` | execute (durch Nutzer, extern) | 201 Created; ID `d219a578-6b4f-4386-baf6-727a8d01653d` | — | 1817 | ausstehend | Name 19/50, Summary 61/100; keine Secrets geloggt |
 |  | `list-models` | `GET /api/v1/llm/models` | dry-run |  |  |  |  |  |
 |  | `list-tailored-ais` | `GET /api/v1/tailored-ai/` | dry-run |  |  |  |  |  |
 |  | Knowledge Base anlegen | `POST /api/v1/knowledge-base/` | dry-run |  |  |  |  |  |
@@ -63,7 +65,10 @@ in der Academic-AI-Oberfläche nicht als freigegeben erscheint.
 
 ## Offene Punkte
 
-- Kein `execute`-Lauf, solange Basis-URL, Client und Berechtigungen nicht von
-  BOKU-IT bestätigt sind (`docs/api-access-checklist.md`).
+- Der Create-Call wurde am 2026-12-05 extern durch den Nutzer ausgeführt
+  (Status 201, ID `d219a578-…`). Diese Session hat keinen API-Aufruf gemacht.
+- Knowledge Base anlegen, sechs Dateien hochladen, `/ingest` starten und
+  `ready` abwarten; danach verknüpfen. Erst dann kann `deployment_status` auf
+  `api_deployed` wechseln.
 - Kein Eintrag darf als Freigabe gelesen werden. Das Log dokumentiert Technik,
   nicht Governance.

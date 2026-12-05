@@ -34,11 +34,11 @@
     "api_name_char_count": 19,
     "api_summary": "Entwurf: KI-Steckbrief- und DSFA-Vorarbeit für Universitäten.",
     "api_summary_char_count": 61,
-    "tailored_ai_id": null,
+    "tailored_ai_id": "d219a578-6b4f-4386-baf6-727a8d01653d",
     "api_client_id": null,
     "model": null,
     "knowledge_base_ids": [],
-    "deployment_status": "not_deployed",
+    "deployment_status": "created_kb_pending",
     "system_prompt": "prompt/system-prompt-boku-2000.md",
     "system_prompt_char_count": 1817,
     "system_prompt_limit": 2000
