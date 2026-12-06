@@ -20,6 +20,27 @@ Es ersetzt **nicht**: DSFA, rechtliche Prüfungen oder institutionelle Entscheid
 
 ---
 
+## Status und Einsatz
+
+**Dieses Projekt ist ein Proof of Concept und eine Diskussionsanregung — kein gewartetes Produkt.**
+
+- **Getestet** wurde v0.3 ausschließlich mit dem vollständigen Systemprompt (ca. 22.000 Zeichen) in Claude und ChatGPT.
+- **Nicht getestet** ist der Einsatz auf Plattformen mit begrenzter Promptlänge (z. B. 2.000 Zeichen) oder mit Auslagerung des Frameworks in eine Knowledge Base.
+- **Verantwortung:** Anpassung, Test und Betrieb auf einer konkreten Plattform liegen bei der jeweiligen Institution. Weiterentwicklung erfolgt nach Möglichkeit, ohne Zusage zu Wartung oder Support.
+
+**Bekannte Einschränkungen von v0.3:**
+- Der Prompt verweist auf das BOKU Academic AI System; dieser Bezug ist als Beispiel zu verstehen, nicht als getestete Zielplattform.
+- Das Modul „Websuche“ ist im Prompt noch enthalten, obwohl es für Plattformen ohne Internetzugang entfallen sollte (siehe CHANGELOG).
+
+**Erfahrungen aus einem Deployment mit Längenlimit:**
+Ein dokumentierter Pilot mit gekürztem Prompt, Knowledge Base und Testprotokollen findet sich im Fork
+[martinderm/University-AI-Assessment-Tool](https://github.com/martinderm/University-AI-Assessment-Tool)
+(siehe Issue #[1]). Zentrale Erkenntnis: Die Rollenverbote (keine Freigabe, keine Rechtsverbindlichkeit, kein Ersatz für DSFA oder Governance) müssen auch in einer Kurzfassung im Prompt selbst stehen — in einer Knowledge Base werden sie nicht verlässlich angewendet.
+
+Beiträge und Erfahrungsberichte sind willkommen (siehe `governance/contributing.md`).
+
+---
+
 ## Schnellstart
 
 → Alle Inhalte befinden sich im Repository
@@ -60,7 +81,7 @@ Das Framework berücksichtigt:
 
 ```
 Holubar, P. (2026). KI-Assessment Framework für Universitäten —
-Custom GPT Systemprompt und Best-Practice-Modell. Version 0.1.
+Custom GPT Systemprompt und Best-Practice-Modell. Version 0.3.
 BOKU University Vienna.
 GitHub: https://github.com/pholubar/University-AI-Assessment-Tool
 DOI: https://doi.org/10.5281/zenodo.20258614
