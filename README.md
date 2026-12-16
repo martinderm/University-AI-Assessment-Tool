@@ -3,6 +3,16 @@
 **KI-Assessment Framework für Universitäten**  
 Ein offenes, modulares KI-Governance-Werkzeug für österreichische Hochschulen
 
+> **Hinweis: modifizierte Deployment-Variante (Fork).** Dieses Repository ist ein Fork von
+> [pholubar/University-AI-Assessment-Tool](https://github.com/pholubar/University-AI-Assessment-Tool)
+> und keine offizielle Version des Frameworks. Ergänzt wurden ein BOKU-Deployment-Overlay für die
+> Academic AI API (2.000-Zeichen-Limit für `systemPrompt`), ein API-Kurzprompt, die Aufbereitung des
+> Frameworks als Knowledge Base, API-/Deployment-Skripte, Testfälle mit Evidenz (Academic AI,
+> Zoom AI Companion, AudioMoth/BirdNET) sowie eine Gap-Analyse zur KI-Betriebsvereinbarung der BOKU.
+> Der ursprüngliche Prompt und die Dokumentation von Peter Holubar bleiben unverändert enthalten.
+> Diskussion: [Issue #2](https://github.com/pholubar/University-AI-Assessment-Tool/issues/2).
+> Lizenz unverändert: MIT (Prompt-Code) / CC BY 4.0 (Dokumentation).
+
 ---
 
 ## Was ist dieses Projekt?
