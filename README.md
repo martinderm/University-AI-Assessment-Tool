@@ -35,7 +35,7 @@ Es ersetzt **nicht**: DSFA, rechtliche Prüfungen oder institutionelle Entscheid
 **Erfahrungen aus einem Deployment mit Längenlimit:**
 Ein dokumentierter Pilot mit gekürztem Prompt, Knowledge Base und Testprotokollen findet sich im Fork
 [martinderm/University-AI-Assessment-Tool](https://github.com/martinderm/University-AI-Assessment-Tool)
-(siehe Issue #[1]). Zentrale Erkenntnis: Die Rollenverbote (keine Freigabe, keine Rechtsverbindlichkeit, kein Ersatz für DSFA oder Governance) müssen auch in einer Kurzfassung im Prompt selbst stehen — in einer Knowledge Base werden sie nicht verlässlich angewendet.
+(siehe Issue #[2]). Zentrale Erkenntnis: Die Rollenverbote (keine Freigabe, keine Rechtsverbindlichkeit, kein Ersatz für DSFA oder Governance) müssen auch in einer Kurzfassung im Prompt selbst stehen — in einer Knowledge Base werden sie nicht verlässlich angewendet.
 
 Beiträge und Erfahrungsberichte sind willkommen (siehe `governance/contributing.md`).
 
