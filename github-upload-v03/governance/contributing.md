@@ -68,6 +68,10 @@ Für technisch versiertere Beitragende:
 - Änderungen in einem eigenen Branch vornehmen
 - Pull Request mit Beschreibung der Änderungen öffnen
 
+Willkommen sind vor allem Korrekturen, Testfälle und Erfahrungsberichte. Plattformspezifische Varianten (z. B. gekürzte Prompts für eine bestimmte Plattform) gehören in einen eigenen Fork; ein Link darauf kann über ein Issue vorgeschlagen werden.
+
+Das Projekt ist ein Proof of Concept ohne zugesagte Wartung. Eine zeitnahe Prüfung von Pull Requests kann nicht zugesagt werden.
+
 ---
 
 ## Was wir NICHT annehmen

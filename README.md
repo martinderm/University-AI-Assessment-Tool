@@ -30,12 +30,17 @@ Es ersetzt **nicht**: DSFA, rechtliche Prüfungen oder institutionelle Entscheid
 
 **Bekannte Einschränkungen von v0.3:**
 - Der Prompt verweist auf das BOKU Academic AI System; dieser Bezug ist als Beispiel zu verstehen, nicht als getestete Zielplattform.
-- Das Modul „Websuche“ ist im Prompt noch enthalten, obwohl es für Plattformen ohne Internetzugang entfallen sollte (siehe CHANGELOG).
+- Das Modul „Websuche“ und der CHANGELOG gehen noch davon aus, dass Academic AI keinen Internetzugang hat. Inzwischen ist dort Webzugriff verfügbar; ob das Modul genutzt werden kann, hängt von der jeweiligen Plattform ab.
 
 **Erfahrungen aus einem Deployment mit Längenlimit:**
-Ein dokumentierter Pilot mit gekürztem Prompt, Knowledge Base und Testprotokollen findet sich im Fork
+Ein dokumentierter Pilot auf einer Plattform mit 2.000-Zeichen-Limit für den Systemprompt — mit gekürztem Prompt, Knowledge Base, Testprotokollen und plattformspezifischen Deployment-Notizen — findet sich im Fork
 [martinderm/University-AI-Assessment-Tool](https://github.com/martinderm/University-AI-Assessment-Tool)
-(siehe Issue #[2]). Zentrale Erkenntnis: Die Rollenverbote (keine Freigabe, keine Rechtsverbindlichkeit, kein Ersatz für DSFA oder Governance) müssen auch in einer Kurzfassung im Prompt selbst stehen — in einer Knowledge Base werden sie nicht verlässlich angewendet.
+(Diskussion in [Issue #2](https://github.com/pholubar/University-AI-Assessment-Tool/issues/2)). Der Pilot ist als Entwurf abgeschlossen, die Tests wurden nicht bestanden. Zwei Erkenntnisse gelten unabhängig von der Plattform:
+
+- Die Rollenverbote (keine Freigabe, keine Rechtsverbindlichkeit, kein Ersatz für DSFA oder Governance) müssen auch in einer Kurzfassung im Prompt selbst stehen — in einer Knowledge Base werden sie nicht verlässlich angewendet.
+- Jedes Verbot braucht eine positive Gegenanweisung, was stattdessen gilt. Ein reines Verbot führt oft zu einem Ausweichen auf eine ähnliche, ebenfalls unerwünschte Formulierung.
+
+Plattformspezifische Anpassungen werden in eigenen Forks gepflegt, nicht in diesem Repository.
 
 Beiträge und Erfahrungsberichte sind willkommen (siehe `governance/contributing.md`).
 
