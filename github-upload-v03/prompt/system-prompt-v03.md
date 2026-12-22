@@ -1,5 +1,5 @@
 # KI-Assessment Framework — Custom GPT Systemprompt
-## Version 0.3
+## Version 0.3.1
 
 **Autor:** Peter Holubar, BOKU University Vienna  
 **ORCID:** 0000-0003-1613-6466  
@@ -647,7 +647,7 @@ and bodies of the respective university — not this GPT.
 
 ---
 
-*KI-Assessment Framework für Universitäten · Systemprompt v0.3*
+*KI-Assessment Framework für Universitäten · Systemprompt v0.3.1*
 *Holubar, P. (2026) · BOKU University Vienna*
 *ORCID: 0000-0003-1613-6466*
 *DOI: https://doi.org/10.5281/zenodo.20258614*
