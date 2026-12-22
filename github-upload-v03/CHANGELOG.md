@@ -5,6 +5,15 @@ Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.0.0
 
 ---
 
+## [0.3.1] — 2026-12-22
+
+### Korrigiert
+
+- Forschungsausnahme: Der Verweis auf einen „§ 2d“ des DSG war falsch; eine solche Bestimmung zur Forschung gibt es im DSG nicht. Maßgeblich für die Ausnahme von der DSFA-Pflicht ist die DSFA-AV, Anlage DSFA-A14 (Forschung, Archiv und Statistik aufgrund besonderer gesetzlicher Vorschriften oder mit Einwilligung), iVm § 7 Abs. 2 DSG bzw. §§ 2b ff. FOG. Betroffen: Systemprompt (Abschnitt DSFA-Vorbereitung) und DSFA-Vorlage.
+- In der DSFA-Vorlage klargestellt, dass die Ausnahme nur die konkrete Forschungsverarbeitung erfasst, nicht begleitende Verarbeitungen wie Nutzungs-, Protokoll- oder Beschäftigtendaten.
+
+---
+
 ## [0.3] — 2026-05-17
 
 ### Neu hinzugefügt
@@ -54,7 +63,7 @@ Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.0.0
 **Modul D — DSFA-Vorbereitungsentwurf**
 - Automatisch aktiviert bei Ergebnis ROT oder Hochrisiko-System
 - 7 strukturierte Abschnitte inkl. Risikoanalyse mit Scoring
-- Österreichische DSFA-AV und Forschungsausnahme (§ 2d DSG) berücksichtigt
+- Österreichische DSFA-AV und Forschungsausnahme berücksichtigt (Rechtsgrundlage ursprünglich falsch zitiert, korrigiert in 0.3.1)
 
 **Modul E — Grundrechte-Folgenabschätzung**
 - Automatisch aktiviert bei Hochrisiko-KI (Anhang III AI Act)
