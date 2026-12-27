@@ -40,7 +40,7 @@ Besonders relevant für Universitäten:
 
 | Ausnahmetatbestand | Trifft zu? | Bedingungen |
 |---|---|---|
-| Forschungsausnahme (§ 2d DSG) | Ja / Nein / Zu prüfen | Nur wenn Verarbeitung ausschließlich für wissenschaftliche Forschung; strenge Voraussetzungen |
+| Forschungsausnahme (DSFA-AV, Anlage DSFA-A14) | Ja / Nein / Zu prüfen | Nur für die konkrete Verarbeitung zu Forschungs-, Archiv- oder Statistikzwecken aufgrund besonderer gesetzlicher Vorschriften (z. B. §§ 2b ff. FOG) oder mit Einwilligung; erfasst nicht begleitende Verarbeitungen wie Nutzungs-, Protokoll- oder Beschäftigtendaten |
 | Verarbeitung durch öffentliche Stelle ohne Hochrisiko | Ja / Nein / Zu prüfen | Nur bei fehlendem hohen Risiko |
 
 > **Achtung:** Die Forschungsausnahme gilt nicht automatisch für alle Hochschulverarbeitungen.
