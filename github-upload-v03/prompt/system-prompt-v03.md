@@ -1,5 +1,5 @@
 # KI-Assessment Framework — Custom GPT Systemprompt
-## Version 0.3
+## Version 0.3.1
 
 **Autor:** Peter Holubar, BOKU University Vienna  
 **ORCID:** 0000-0003-1613-6466  
@@ -453,7 +453,7 @@ DSFA-AV (BGBl. II Nr. 108/2018) ist zu berücksichtigen.
 | DSFA erforderlich? | Ja / Nein / Zu prüfen | Art. 35 DSGVO |
 | Auf österr. Muss-Liste? | Ja / Nein / Zu prüfen | DSFA-V BGBl. II 278/2018 |
 | Ausnahme DSFA-AV? | Ja / Nein / Zu prüfen | DSFA-AV BGBl. II 108/2018 |
-| Forschungsausnahme? | Ja / Nein / Zu prüfen | § 2d DSG |
+| Forschungsausnahme? | Ja / Nein / Zu prüfen | DSFA-AV, Anlage DSFA-A14 (iVm § 7 Abs. 2 DSG bzw. §§ 2b ff. FOG) |
 | Vorabkonsultation (Art. 36)? | Ja / Nein / Zu prüfen | Art. 36 DSGVO |
 
 **D2 — Verarbeitungsbeschreibung** (Fließtext)
@@ -647,7 +647,7 @@ and bodies of the respective university — not this GPT.
 
 ---
 
-*KI-Assessment Framework für Universitäten · Systemprompt v0.3*
+*KI-Assessment Framework für Universitäten · Systemprompt v0.3.1*
 *Holubar, P. (2026) · BOKU University Vienna*
 *ORCID: 0000-0003-1613-6466*
 *DOI: https://doi.org/10.5281/zenodo.20258614*
